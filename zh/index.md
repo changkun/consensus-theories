@@ -11,15 +11,15 @@ brief:
 ---
 
 <div class="cover-top">
-<div class="book-cover bc-light" role="img" aria-label="《共识理论》封面，作者欧长坤。浅色纸面上，十几条细线从上方各自出发，向下弯向同一个点，在那里汇成一条朱红色的粗线；一条细线中途停下，另一条虚线转向一侧离开。">
+<div class="book-cover bc-light" role="img" aria-label="《共识：从协议到制度》封面，作者欧长坤。浅色纸面上，十几条细线从上方各自出发，向下弯向同一个点，在那里汇成一条朱红色的粗线；一条细线中途停下，另一条虚线转向一侧离开。">
 <img src="@@ROOT@@assets/cover-art.svg" alt="" width="400" height="600">
-<div class="bc-text" aria-hidden="true"><span class="bc-author">欧长坤</span><span class="bc-title">共识理论</span><span class="bc-sub">群体如何在分歧中形成一致并继续前进</span></div>
+<div class="bc-text" aria-hidden="true"><span class="bc-author">欧长坤</span><span class="bc-title">共识</span><span class="bc-sub">从协议到制度</span></div>
 </div>
 <div class="cover-text">
 
-# 共识理论 {#sec-home}
+# 共识 {#sec-home}
 
-<p class="book-subtitle">群体如何在分歧中形成一致并继续前进</p>
+<p class="book-subtitle">从协议到制度</p>
 
 一个开源项目的主分支只能有一个版本。一部法律、一笔预算、一份季度计划也是这样。想改动它们的人很多，想法各不相同，而最后生效的只能有一个。这本书讨论的就是这件事：一群意见不同的参与者怎样形成一个共同的决定，并在做出决定之后继续共事。
 

@@ -11,15 +11,15 @@ brief:
 ---
 
 <div class="cover-top">
-<div class="book-cover bc-light" role="img" aria-label="Cover of Consensus Theories by Changkun Ou. On light paper, a dozen thin lines start separately at the top and bend downward toward one point, where they merge into a single thick seal-red line; one thin line stops partway, and a dashed line turns aside and leaves.">
+<div class="book-cover bc-light" role="img" aria-label="Cover of Consensus, subtitled From Protocols to Institutions, by Changkun Ou. On light paper, a dozen thin lines start separately at the top and bend downward toward one point, where they merge into a single thick seal-red line; one thin line stops partway, and a dashed line turns aside and leaves.">
 <img src="@@ROOT@@assets/cover-art.svg" alt="" width="400" height="600">
-<div class="bc-text" aria-hidden="true"><span class="bc-author">Changkun Ou</span><span class="bc-title">Consensus Theories</span><span class="bc-sub">How groups reach agreement amid disagreement and keep moving</span></div>
+<div class="bc-text" aria-hidden="true"><span class="bc-author">Changkun Ou</span><span class="bc-title">Consensus</span><span class="bc-sub">From Protocols to Institutions</span></div>
 </div>
 <div class="cover-text">
 
-# Consensus Theories {#sec-home}
+# Consensus {#sec-home}
 
-<p class="book-subtitle">How groups reach agreement amid disagreement and keep moving</p>
+<p class="book-subtitle">From Protocols to Institutions</p>
 
 The main branch of an open-source project can have only one version. The same holds for a law, a budget, or a quarterly plan. Many people want to change them, each with a different idea, and only one change can take effect in the end. That is the subject of this book: how a group of participants who disagree forms a common decision, and goes on working together once the decision is made.
 

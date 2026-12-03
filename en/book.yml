@@ -1,7 +1,7 @@
 # The structure of the English edition: the same pages at the same paths as the
 # Chinese original (zh/book.yml), which it follows.
-title: Consensus Theories
-subtitle: How groups reach agreement amid disagreement and keep moving
+title: Consensus
+subtitle: From Protocols to Institutions
 author: Changkun Ou
 url: https://changkun.de/consensus-theories/
 front:
