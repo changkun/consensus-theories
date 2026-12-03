@@ -17,7 +17,7 @@ export interface FilmMeta {
   question: string; // the brief's question
   sections: Record<string, { num: string; title: string }>; // "sec-px-quorum" → "3.2", its title
   next?: string; // "第 4 章　Raft：……"
-  book: string; // "共识理论 · 欧长坤", at the foot of the title card
+  book: string; // "共识：从协议到制度 · 欧长坤", at the foot of the title card
   site?: string; // "changkun.de/consensus-theories", at the foot of the closing card
 }
 

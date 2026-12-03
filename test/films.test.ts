@@ -107,7 +107,7 @@ test("names: a chapter's film and its video in each edition", () => {
 // A small film and the meta the build would give it.
 const meta: FilmMeta = {
   lang: "zh", label: "第 3 章", title: "Paxos", question: "怎样对一个值达成一致？",
-  sections: { "sec-px-quorum": { num: "3.2", title: "法定人数相交" } }, book: "共识理论 · 欧长坤",
+  sections: { "sec-px-quorum": { num: "3.2", title: "法定人数相交" } }, book: "共识：从协议到制度 · 欧长坤",
 };
 const noop = () => () => {};
 const ok: FilmDef = film({
