@@ -1,0 +1,95 @@
+/* What this book adds to the engine's stylesheet. */
+
+/* The landing page: room between the cover block and the text that follows it. */
+.cover-top { margin-bottom: 1.6em; }
+
+/* A worked run in a table (class "trace" on the example): the step column and the
+   state columns never wrap, and the column that says what happened keeps a readable
+   width, so on a phone the table scrolls sideways in its box instead of squeezing. */
+.trace td:first-child, .trace th:first-child,
+.trace td:nth-child(n+3), .trace th:nth-child(n+3) { white-space: nowrap; }
+.trace td:nth-child(2) { min-width: 15em; }
+
+/* The engine marks an aside (深入一步) as skippable with an English word after its
+   label; on Chinese pages the word is Chinese. */
+:lang(zh) .callout-aside .callout-label::after { content: " · 可跳过"; }
+:lang(en) .callout-aside .callout-label::after { content: " · optional"; }
+
+/* The English title and subtitle are longer than the Chinese ones; they stay above the
+   threads of the cover art. */
+:lang(en) .bc-author { margin-bottom: 6.5cqw; }
+:lang(en) .bc-sub { max-width: none; font-size: 4.1cqw; margin-top: 4cqw; }
+
+/* English headers and states run longer than the Chinese ones: on a wide screen a trace
+   table's state columns may wrap, so the table fits the text column instead of scrolling
+   inside it. On a phone they still keep to one line and the table scrolls. */
+@media (min-width: 900px) {
+  :lang(en) .trace td:nth-child(n+3), :lang(en) .trace th:nth-child(n+3) { white-space: normal; }
+}
+
+/* The English protocol names of im-flp need more than the engine's 320 px basis for a
+   figure's controls: with it the three buttons stay on one row whichever is selected. */
+:lang(en) .fig[data-figure="im-flp"] .fig-controls { flex-basis: 420px; }
+
+/* An English menu's longest option can be wider than a phone's column ("important people
+   have less energy"): the menu shrinks to the room beside its name, which keeps its width,
+   and the browser clips the option shown, instead of running past the figure's edge. */
+:lang(en) .fig-controls { min-width: 0; }
+:lang(en) .fig-select .fig-ctl-name { flex-shrink: 0; }
+:lang(en) .fig-select select { min-width: 0; max-width: 100%; }
+
+/* The header's buttons. With two editions the header also carries the link to the other
+   language, so the theme takes one button: it shows the theme a click changes to (the
+   moon on a light page, the sun on a dark one). A reader who chose to follow the system
+   on another page of the site keeps that choice until they click here. On a phone every
+   button has the same height, and below 380px the English name of the book takes two
+   lines beside them. */
+.topbar-site .theme-switch [data-theme-set="system"] { display: none; }
+:root:not([data-theme="dark"]) .topbar-site .theme-switch [data-theme-set="light"] { display: none; }
+:root[data-theme="dark"] .topbar-site .theme-switch [data-theme-set="dark"] { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .topbar-site .theme-switch [data-theme-set="light"] { display: grid; }
+  :root[data-theme="system"] .topbar-site .theme-switch [data-theme-set="dark"] { display: none; }
+}
+.topbar-site .theme-switch button { width: 36px; color: var(--ink-2); }
+.topbar-site .theme-switch button[aria-pressed="true"] { background: none; border-color: var(--rule-strong); color: var(--ink-2); }
+.topbar-site .theme-switch button:hover { background: var(--bg-2); color: var(--ink); }
+@media (max-width: 440px) {
+  .topbar-site .lang-btn { height: 32px; min-width: 32px; }
+  .topbar-site .theme-switch button { width: 32px; }
+}
+@media (max-width: 379px) {
+  :lang(en) .topbar-site .brand-name { white-space: normal; width: min-content; flex: none; font-size: 13px; line-height: 1.1; }
+}
+
+/* Lines of text. No heading, contents entry, caption or paragraph ends in a line of one
+   character (tools/lastline.ts measures it): running text avoids a short last line, and
+   short texts that wrap (headings, entries of a contents list, captions, labels) are set
+   in lines of about equal length. */
+body { text-wrap: pretty; }
+h1, h2, h3, h4, h5, caption, th, summary, .book-subtitle,
+.nav-title, .nav-part-link, .toc a, .book-toc a > span, .bt-part h3, .xref-title, .path-who,
+.callout-title, .fig-hint, .film-question { text-wrap: balance; }
+
+figcaption { text-wrap: pretty; }
+/* Set by the build (src/hooks.ts, lines): a block's last characters, and a short table
+   cell, which stays on one line also where a trace table's columns may wrap. */
+.nb, .cell-short { white-space: nowrap !important; }
+
+/* A phrase of a Chinese title (src/hooks.ts, lines): it goes to the next line whole,
+   and breaks inside only when it is longer than the line. */
+.ph { display: inline-block; max-width: 100%; }
+
+/* A source page's title is a file's path: on a phone it is set smaller, so it breaks at
+   a slash and not inside the file's name. */
+@media (max-width: 440px) {
+  .source-title { font-size: 1rem !important; }
+  .source-title code { overflow-wrap: break-word; }
+}
+
+/* The contents of the landing page: the columns stand further apart than the lines of
+   one entry, and an entry that wraps keeps its lines closer together than two entries. */
+.book-toc { column-gap: 44px; line-height: 1.28; }
+.bt-part { margin-bottom: 20px; }
+.bt-part h3 { margin-bottom: 6px; }
+.bt-part li a { padding: 3.5px 0; gap: 9px; }

@@ -1,0 +1,109 @@
+crash S5
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+deliver RequestVote S1->S2 t8 last=(10,t6)
+deliver RequestVote S1->S3 t8 last=(10,t6)
+deliver RequestVote S1->S4 t8 last=(10,t6)
+lost RequestVote S1->S5 t8 last=(10,t6)
+deliver RequestVote S1->S6 t8 last=(10,t6)
+deliver RequestVote S1->S7 t8 last=(10,t6)
+deliver RequestVoteReply S2->S1 t8 granted=true
+deliver RequestVoteReply S3->S1 t8 granted=true
+deliver RequestVoteReply S4->S1 t8 granted=false
+deliver RequestVoteReply S6->S1 t8 granted=true
+deliver RequestVoteReply S7->S1 t8 granted=true
+deliver AppendEntries S1->S2 t8 prev=(10,t6) entries=[] commit=0
+deliver AppendEntries S1->S3 t8 prev=(10,t6) entries=[] commit=0
+deliver AppendEntries S1->S4 t8 prev=(10,t6) entries=[] commit=0
+lost AppendEntries S1->S5 t8 prev=(10,t6) entries=[] commit=0
+deliver AppendEntries S1->S6 t8 prev=(10,t6) entries=[] commit=0
+deliver AppendEntries S1->S7 t8 prev=(10,t6) entries=[] commit=0
+deliver AppendEntriesReply S2->S1 t8 success=false prev=10 match=0
+deliver AppendEntriesReply S3->S1 t8 success=false prev=10 match=0
+deliver AppendEntriesReply S4->S1 t8 success=true prev=10 match=10
+deliver AppendEntriesReply S6->S1 t8 success=false prev=10 match=0
+deliver AppendEntriesReply S7->S1 t8 success=false prev=10 match=0
+deliver AppendEntries S1->S2 t8 prev=(9,t6) entries=[6] commit=0
+deliver AppendEntries S1->S3 t8 prev=(9,t6) entries=[6] commit=0
+deliver AppendEntries S1->S6 t8 prev=(9,t6) entries=[6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(9,t6) entries=[6] commit=0
+deliver AppendEntriesReply S2->S1 t8 success=true prev=9 match=10
+deliver AppendEntriesReply S3->S1 t8 success=false prev=9 match=0
+deliver AppendEntriesReply S6->S1 t8 success=false prev=9 match=0
+deliver AppendEntriesReply S7->S1 t8 success=false prev=9 match=0
+deliver AppendEntries S1->S3 t8 prev=(8,t6) entries=[6 6] commit=0
+deliver AppendEntries S1->S6 t8 prev=(8,t6) entries=[6 6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(8,t6) entries=[6 6] commit=0
+deliver AppendEntriesReply S3->S1 t8 success=false prev=8 match=0
+deliver AppendEntriesReply S6->S1 t8 success=false prev=8 match=0
+deliver AppendEntriesReply S7->S1 t8 success=false prev=8 match=0
+deliver AppendEntries S1->S3 t8 prev=(7,t5) entries=[6 6 6] commit=0
+deliver AppendEntries S1->S6 t8 prev=(7,t5) entries=[6 6 6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(7,t5) entries=[6 6 6] commit=0
+deliver AppendEntriesReply S3->S1 t8 success=false prev=7 match=0
+deliver AppendEntriesReply S6->S1 t8 success=false prev=7 match=0
+deliver AppendEntriesReply S7->S1 t8 success=false prev=7 match=0
+deliver AppendEntries S1->S3 t8 prev=(6,t5) entries=[5 6 6 6] commit=0
+deliver AppendEntries S1->S6 t8 prev=(6,t5) entries=[5 6 6 6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(6,t5) entries=[5 6 6 6] commit=0
+deliver AppendEntriesReply S3->S1 t8 success=false prev=6 match=0
+deliver AppendEntriesReply S6->S1 t8 success=false prev=6 match=0
+deliver AppendEntriesReply S7->S1 t8 success=false prev=6 match=0
+deliver AppendEntries S1->S3 t8 prev=(5,t4) entries=[5 5 6 6 6] commit=0
+deliver AppendEntries S1->S6 t8 prev=(5,t4) entries=[5 5 6 6 6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(5,t4) entries=[5 5 6 6 6] commit=0
+deliver AppendEntriesReply S3->S1 t8 success=false prev=5 match=0
+deliver AppendEntriesReply S6->S1 t8 success=true prev=5 match=10
+deliver AppendEntriesReply S7->S1 t8 success=false prev=5 match=0
+deliver AppendEntries S1->S3 t8 prev=(4,t4) entries=[4 5 5 6 6 6] commit=0
+deliver AppendEntries S1->S7 t8 prev=(4,t4) entries=[4 5 5 6 6 6] commit=0
+deliver AppendEntriesReply S3->S1 t8 success=true prev=4 match=10
+deliver AppendEntriesReply S7->S1 t8 success=false prev=4 match=0
+deliver AppendEntries S1->S7 t8 prev=(3,t1) entries=[4 4 5 5 6 6 6] commit=0
+deliver AppendEntriesReply S7->S1 t8 success=true prev=3 match=10
+propose "y=8" at S1 (true)
+deliver AppendEntries S1->S2 t8 prev=(10,t6) entries=[8] commit=0
+deliver AppendEntries S1->S3 t8 prev=(10,t6) entries=[8] commit=0
+deliver AppendEntries S1->S4 t8 prev=(10,t6) entries=[8] commit=0
+lost AppendEntries S1->S5 t8 prev=(10,t6) entries=[8] commit=0
+deliver AppendEntries S1->S6 t8 prev=(10,t6) entries=[8] commit=0
+deliver AppendEntries S1->S7 t8 prev=(10,t6) entries=[8] commit=0
+deliver AppendEntriesReply S2->S1 t8 success=true prev=10 match=11
+deliver AppendEntriesReply S3->S1 t8 success=true prev=10 match=11
+deliver AppendEntriesReply S4->S1 t8 success=true prev=10 match=11
+deliver AppendEntriesReply S6->S1 t8 success=true prev=10 match=11
+deliver AppendEntriesReply S7->S1 t8 success=true prev=10 match=11
+restart S5
+tick S1
+tick S1
+tick S1
+deliver AppendEntries S1->S2 t8 prev=(11,t8) entries=[] commit=11
+deliver AppendEntries S1->S3 t8 prev=(11,t8) entries=[] commit=11
+deliver AppendEntries S1->S4 t8 prev=(11,t8) entries=[] commit=11
+deliver AppendEntries S1->S5 t8 prev=(10,t6) entries=[8] commit=11
+deliver AppendEntries S1->S6 t8 prev=(11,t8) entries=[] commit=11
+deliver AppendEntries S1->S7 t8 prev=(11,t8) entries=[] commit=11
+deliver AppendEntriesReply S2->S1 t8 success=true prev=11 match=11
+deliver AppendEntriesReply S3->S1 t8 success=true prev=11 match=11
+deliver AppendEntriesReply S4->S1 t8 success=true prev=11 match=11
+deliver AppendEntriesReply S5->S1 t8 success=true prev=10 match=11
+deliver AppendEntriesReply S6->S1 t8 success=true prev=11 match=11
+deliver AppendEntriesReply S7->S1 t8 success=true prev=11 match=11
+end:
+    S1 l t8 vote=1 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S2 f t8 vote=1 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S3 f t8 vote=1 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S4 f t8 vote=0 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S5 f t8 vote=0 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S6 f t8 vote=1 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+    S7 f t8 vote=1 commit=11 log=[1 1 1 4 4 5 5 6 6 6 8]
+violations:

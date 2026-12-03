@@ -1,0 +1,63 @@
+# The structure of the English edition: the same pages at the same paths as the
+# Chinese original (zh/book.yml), which it follows.
+title: Consensus Theories
+subtitle: How groups reach agreement amid disagreement and keep moving
+author: Changkun Ou
+url: https://changkun.de/consensus-theories/
+front:
+  - index.md
+  - prologue.md
+parts:
+  - id: coordination
+    title: "Coordination"
+    intro: coordination/index.md
+    chapters:
+      - coordination/01-conventions.md
+      - coordination/02-impossibility.md
+      - coordination/03-paxos.md
+      - coordination/04-raft.md
+      - coordination/05-byzantine.md
+      - coordination/06-leaders.md
+      - coordination/07-validity.md
+  - id: preference
+    title: "Preference"
+    intro: preference/index.md
+    chapters:
+      - preference/08-majority.md
+      - preference/09-arrow.md
+      - preference/10-manipulation.md
+      - preference/11-bargaining.md
+      - preference/12-allocation.md
+      - preference/13-order-fairness.md
+  - id: truth
+    title: "Truth"
+    intro: truth/index.md
+    chapters:
+      - truth/14-jury.md
+      - truth/15-judgment.md
+      - truth/16-influence.md
+      - truth/17-discussion.md
+      - truth/18-mechanisms.md
+  - id: organization
+    title: "Organization and Society"
+    intro: organization/index.md
+    chapters:
+      - organization/19-agenda.md
+      - organization/20-legitimacy.md
+      - organization/21-meanings.md
+      - organization/22-power.md
+      - organization/23-exit.md
+      - organization/24-no-agreement.md
+      - organization/25-revisable.md
+  - id: ai
+    title: "The Age of AI"
+    intro: ai/index.md
+    chapters:
+      - ai/26-cheap-proposals.md
+      - ai/27-alignment-choice.md
+      - ai/28-mediators.md
+      - ai/29-participants.md
+back:
+  - epilogue.md
+  - terms.md
+  - bibliography.md

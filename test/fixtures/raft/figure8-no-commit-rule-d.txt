@@ -1,0 +1,239 @@
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+deliver RequestVote S1->S2 t2 last=(1,t1)
+deliver RequestVote S1->S3 t2 last=(1,t1)
+deliver RequestVote S1->S4 t2 last=(1,t1)
+deliver RequestVote S1->S5 t2 last=(1,t1)
+deliver RequestVoteReply S2->S1 t2 granted=true
+deliver RequestVoteReply S3->S1 t2 granted=true
+deliver RequestVoteReply S4->S1 t2 granted=true
+deliver RequestVoteReply S5->S1 t2 granted=true
+deliver AppendEntries S1->S2 t2 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S1->S3 t2 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S1->S4 t2 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S1->S5 t2 prev=(1,t1) entries=[] commit=0
+deliver AppendEntriesReply S2->S1 t2 success=true prev=1 match=1
+deliver AppendEntriesReply S3->S1 t2 success=true prev=1 match=1
+deliver AppendEntriesReply S4->S1 t2 success=true prev=1 match=1
+deliver AppendEntriesReply S5->S1 t2 success=true prev=1 match=1
+partition [[1 2] [3 4 5]]
+propose "y=2" at S1 (true)
+deliver AppendEntries S1->S2 t2 prev=(1,t1) entries=[2] commit=1
+lost AppendEntries S1->S3 t2 prev=(1,t1) entries=[2] commit=1
+lost AppendEntries S1->S4 t2 prev=(1,t1) entries=[2] commit=1
+lost AppendEntries S1->S5 t2 prev=(1,t1) entries=[2] commit=1
+deliver AppendEntriesReply S2->S1 t2 success=true prev=1 match=2
+crash S1
+heal
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+lost RequestVote S5->S1 t3 last=(1,t1)
+deliver RequestVote S5->S2 t3 last=(1,t1)
+deliver RequestVote S5->S3 t3 last=(1,t1)
+deliver RequestVote S5->S4 t3 last=(1,t1)
+deliver RequestVoteReply S2->S5 t3 granted=false
+deliver RequestVoteReply S3->S5 t3 granted=true
+deliver RequestVoteReply S4->S5 t3 granted=true
+lost AppendEntries S5->S1 t3 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S5->S2 t3 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S5->S3 t3 prev=(1,t1) entries=[] commit=0
+deliver AppendEntries S5->S4 t3 prev=(1,t1) entries=[] commit=0
+deliver AppendEntriesReply S2->S5 t3 success=true prev=1 match=1
+deliver AppendEntriesReply S3->S5 t3 success=true prev=1 match=1
+deliver AppendEntriesReply S4->S5 t3 success=true prev=1 match=1
+partition [[5] [1 2 3 4]]
+propose "z=3" at S5 (true)
+lost AppendEntries S5->S1 t3 prev=(1,t1) entries=[3] commit=1
+lost AppendEntries S5->S2 t3 prev=(1,t1) entries=[3] commit=1
+lost AppendEntries S5->S3 t3 prev=(1,t1) entries=[3] commit=1
+lost AppendEntries S5->S4 t3 prev=(1,t1) entries=[3] commit=1
+crash S5
+heal
+restart S1
+partition [[1 2 3] [4 5]]
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+deliver RequestVote S1->S2 t3 last=(2,t2)
+deliver RequestVote S1->S3 t3 last=(2,t2)
+lost RequestVote S1->S4 t3 last=(2,t2)
+lost RequestVote S1->S5 t3 last=(2,t2)
+deliver RequestVoteReply S2->S1 t3 granted=true
+deliver RequestVoteReply S3->S1 t3 granted=false
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+deliver RequestVote S1->S2 t4 last=(2,t2)
+deliver RequestVote S1->S3 t4 last=(2,t2)
+lost RequestVote S1->S4 t4 last=(2,t2)
+lost RequestVote S1->S5 t4 last=(2,t2)
+deliver RequestVoteReply S2->S1 t4 granted=true
+deliver RequestVoteReply S3->S1 t4 granted=true
+deliver AppendEntries S1->S2 t4 prev=(2,t2) entries=[] commit=0
+deliver AppendEntries S1->S3 t4 prev=(2,t2) entries=[] commit=0
+lost AppendEntries S1->S4 t4 prev=(2,t2) entries=[] commit=0
+lost AppendEntries S1->S5 t4 prev=(2,t2) entries=[] commit=0
+deliver AppendEntriesReply S2->S1 t4 success=true prev=2 match=2
+deliver AppendEntriesReply S3->S1 t4 success=false prev=2 match=0
+deliver AppendEntries S1->S3 t4 prev=(1,t1) entries=[2] commit=0
+deliver AppendEntriesReply S3->S1 t4 success=true prev=1 match=2
+propose "w=4" at S1 (true)
+drop all 4 messages in flight
+crash S1
+heal
+restart S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+lost RequestVote S5->S1 t4 last=(2,t3)
+deliver RequestVote S5->S2 t4 last=(2,t3)
+deliver RequestVote S5->S3 t4 last=(2,t3)
+deliver RequestVote S5->S4 t4 last=(2,t3)
+deliver RequestVoteReply S2->S5 t4 granted=false
+deliver RequestVoteReply S3->S5 t4 granted=false
+deliver RequestVoteReply S4->S5 t4 granted=true
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+tick S5
+lost RequestVote S5->S1 t5 last=(2,t3)
+deliver RequestVote S5->S2 t5 last=(2,t3)
+deliver RequestVote S5->S3 t5 last=(2,t3)
+deliver RequestVote S5->S4 t5 last=(2,t3)
+deliver RequestVoteReply S2->S5 t5 granted=true
+deliver RequestVoteReply S3->S5 t5 granted=true
+deliver RequestVoteReply S4->S5 t5 granted=true
+lost AppendEntries S5->S1 t5 prev=(2,t3) entries=[] commit=0
+deliver AppendEntries S5->S2 t5 prev=(2,t3) entries=[] commit=0
+deliver AppendEntries S5->S3 t5 prev=(2,t3) entries=[] commit=0
+deliver AppendEntries S5->S4 t5 prev=(2,t3) entries=[] commit=0
+deliver AppendEntriesReply S2->S5 t5 success=false prev=2 match=0
+deliver AppendEntriesReply S3->S5 t5 success=false prev=2 match=0
+deliver AppendEntriesReply S4->S5 t5 success=false prev=2 match=0
+deliver AppendEntries S5->S2 t5 prev=(1,t1) entries=[3] commit=0
+deliver AppendEntries S5->S3 t5 prev=(1,t1) entries=[3] commit=0
+deliver AppendEntries S5->S4 t5 prev=(1,t1) entries=[3] commit=0
+deliver AppendEntriesReply S2->S5 t5 success=true prev=1 match=2
+deliver AppendEntriesReply S3->S5 t5 success=true prev=1 match=2
+deliver AppendEntriesReply S4->S5 t5 success=true prev=1 match=2
+restart S1
+tick S5
+tick S5
+tick S5
+deliver AppendEntries S5->S1 t5 prev=(2,t3) entries=[] commit=2
+deliver AppendEntries S5->S2 t5 prev=(2,t3) entries=[] commit=2
+deliver AppendEntries S5->S3 t5 prev=(2,t3) entries=[] commit=2
+deliver AppendEntries S5->S4 t5 prev=(2,t3) entries=[] commit=2
+deliver AppendEntriesReply S1->S5 t5 success=false prev=2 match=0
+deliver AppendEntriesReply S2->S5 t5 success=true prev=2 match=2
+deliver AppendEntriesReply S3->S5 t5 success=true prev=2 match=2
+deliver AppendEntriesReply S4->S5 t5 success=true prev=2 match=2
+deliver AppendEntries S5->S1 t5 prev=(1,t1) entries=[3] commit=2
+deliver AppendEntriesReply S1->S5 t5 success=true prev=1 match=2
+propose "v=5" at S5 (true)
+deliver AppendEntries S5->S1 t5 prev=(2,t3) entries=[5] commit=2
+deliver AppendEntries S5->S2 t5 prev=(2,t3) entries=[5] commit=2
+deliver AppendEntries S5->S3 t5 prev=(2,t3) entries=[5] commit=2
+deliver AppendEntries S5->S4 t5 prev=(2,t3) entries=[5] commit=2
+deliver AppendEntriesReply S1->S5 t5 success=true prev=2 match=3
+deliver AppendEntriesReply S2->S5 t5 success=true prev=2 match=3
+deliver AppendEntriesReply S3->S5 t5 success=true prev=2 match=3
+deliver AppendEntriesReply S4->S5 t5 success=true prev=2 match=3
+tick S5
+tick S5
+tick S5
+deliver AppendEntries S5->S1 t5 prev=(3,t5) entries=[] commit=3
+deliver AppendEntries S5->S2 t5 prev=(3,t5) entries=[] commit=3
+deliver AppendEntries S5->S3 t5 prev=(3,t5) entries=[] commit=3
+deliver AppendEntries S5->S4 t5 prev=(3,t5) entries=[] commit=3
+deliver AppendEntriesReply S1->S5 t5 success=true prev=3 match=3
+deliver AppendEntriesReply S2->S5 t5 success=true prev=3 match=3
+deliver AppendEntriesReply S3->S5 t5 success=true prev=3 match=3
+deliver AppendEntriesReply S4->S5 t5 success=true prev=3 match=3
+end:
+    S1 f t5 vote=0 commit=3 log=[1 3 5]
+    S2 f t5 vote=5 commit=3 log=[1 3 5]
+    S3 f t5 vote=5 commit=3 log=[1 3 5]
+    S4 f t5 vote=5 commit=3 log=[1 3 5]
+    S5 l t5 vote=5 commit=3 log=[1 3 5]
+violations:
+  Leader Completeness: S5, leader in term 5, lacks the entry at index 2 committed in term 4
+  State Machine Safety: S5 applied "z=3" (term 3) at index 2, where "y=2" (term 2) was applied before
+  State Machine Safety: S2 applied "z=3" (term 3) at index 2, where "y=2" (term 2) was applied before
+  State Machine Safety: S3 applied "z=3" (term 3) at index 2, where "y=2" (term 2) was applied before
+  State Machine Safety: S4 applied "z=3" (term 3) at index 2, where "y=2" (term 2) was applied before
+  State Machine Safety: S1 applied "z=3" (term 3) at index 2, where "y=2" (term 2) was applied before

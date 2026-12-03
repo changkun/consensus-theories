@@ -1,0 +1,62 @@
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+deliver RequestVote S1->S2 t1 last=(0,t0)
+deliver RequestVote S1->S3 t1 last=(0,t0)
+deliver RequestVote S1->S4 t1 last=(0,t0)
+deliver RequestVote S1->S5 t1 last=(0,t0)
+deliver RequestVoteReply S2->S1 t1 granted=true
+deliver RequestVoteReply S3->S1 t1 granted=true
+deliver RequestVoteReply S4->S1 t1 granted=true
+deliver RequestVoteReply S5->S1 t1 granted=true
+deliver AppendEntries S1->S2 t1 prev=(0,t0) entries=[] commit=0
+deliver AppendEntries S1->S3 t1 prev=(0,t0) entries=[] commit=0
+deliver AppendEntries S1->S4 t1 prev=(0,t0) entries=[] commit=0
+deliver AppendEntries S1->S5 t1 prev=(0,t0) entries=[] commit=0
+deliver AppendEntriesReply S2->S1 t1 success=true prev=0 match=0
+deliver AppendEntriesReply S3->S1 t1 success=true prev=0 match=0
+deliver AppendEntriesReply S4->S1 t1 success=true prev=0 match=0
+deliver AppendEntriesReply S5->S1 t1 success=true prev=0 match=0
+propose "x=1" at S1 (true)
+deliver AppendEntries S1->S2 t1 prev=(0,t0) entries=[1] commit=0
+deliver AppendEntries S1->S3 t1 prev=(0,t0) entries=[1] commit=0
+deliver AppendEntriesReply S2->S1 t1 success=true prev=0 match=1
+deliver AppendEntriesReply S3->S1 t1 success=true prev=0 match=1
+deliver AppendEntries S1->S4 t1 prev=(0,t0) entries=[1] commit=0
+deliver AppendEntries S1->S5 t1 prev=(0,t0) entries=[1] commit=0
+deliver AppendEntriesReply S4->S1 t1 success=true prev=0 match=1
+deliver AppendEntriesReply S5->S1 t1 success=true prev=0 match=1
+tick S1
+tick S1
+tick S1
+deliver AppendEntries S1->S2 t1 prev=(1,t1) entries=[] commit=1
+deliver AppendEntries S1->S3 t1 prev=(1,t1) entries=[] commit=1
+deliver AppendEntries S1->S4 t1 prev=(1,t1) entries=[] commit=1
+deliver AppendEntries S1->S5 t1 prev=(1,t1) entries=[] commit=1
+deliver AppendEntriesReply S2->S1 t1 success=true prev=1 match=1
+deliver AppendEntriesReply S3->S1 t1 success=true prev=1 match=1
+deliver AppendEntriesReply S4->S1 t1 success=true prev=1 match=1
+deliver AppendEntriesReply S5->S1 t1 success=true prev=1 match=1
+end:
+    S1 l t1 vote=1 commit=1 log=[1]
+    S2 f t1 vote=1 commit=1 log=[1]
+    S3 f t1 vote=1 commit=1 log=[1]
+    S4 f t1 vote=1 commit=1 log=[1]
+    S5 f t1 vote=1 commit=1 log=[1]
+violations:

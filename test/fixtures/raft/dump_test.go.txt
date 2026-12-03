@@ -1,0 +1,177 @@
+package raft
+
+// Writes the traces in test/fixtures/raft/ from the Go tests' scripted runs.
+// regen.sh copies code/raft to a temporary directory, adds this file there as
+// dump_test.go, and runs it; code/raft itself is not changed. Each trace has
+// one line per event after the starting states, without the step number, then the state of every node
+// at the end and the checker's violations. The TypeScript tests replay the
+// same scripts on src/sim/raft-cluster.ts and expect the same lines.
+
+import (
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"testing"
+)
+
+var stepPrefix = regexp.MustCompile(`^\s*\d+ `)
+
+func dump(t *testing.T, name string, c *cluster) {
+	var lines []string
+	for _, block := range c.trace {
+		event, _, _ := strings.Cut(block, "\n")
+		lines = append(lines, stepPrefix.ReplaceAllString(event, ""))
+	}
+	lines = append(lines, "end:"+c.states(), "violations:")
+	for _, v := range c.check.violations {
+		lines = append(lines, "  "+v)
+	}
+	out := filepath.Join(os.Getenv("FIXTURES"), name+".txt")
+	if err := os.WriteFile(out, []byte(strings.Join(lines, "\n")+"\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestDumpElection(t *testing.T) {
+	c := newCluster(5, 1)
+	c.tracing = true
+	c.timeout(1)
+	for range 6 {
+		c.deliver(0)
+	}
+	c.deliverAll()
+	dump(t, "election", c)
+}
+
+func TestDumpSplitVote(t *testing.T) {
+	c := newCluster(3, 1)
+	c.tracing = true
+	c.timeout(1)
+	c.timeout(2)
+	c.timeout(3)
+	c.deliverAll()
+	c.rounds(10 * electionTimeout)
+	dump(t, "split-vote", c)
+}
+
+func TestDumpReplication(t *testing.T) {
+	c := newCluster(5, 1)
+	c.tracing = true
+	c.timeout(1)
+	c.deliverAll()
+	c.propose(1, "x=1")
+	c.deliver(0)
+	c.deliver(0)
+	c.deliver(len(c.net) - 2)
+	c.deliver(len(c.net) - 1)
+	c.deliverAll()
+	c.heartbeat(1)
+	c.deliverAll()
+	dump(t, "replication", c)
+}
+
+func TestDumpFigure7(t *testing.T) {
+	c := newClusterFrom(1,
+		persistent{currentTerm: 7, votedFor: 5, log: entries(1, 1, 1, 4, 4, 5, 5, 6, 6, 6)},
+		persistent{currentTerm: 7, votedFor: 5, log: entries(1, 1, 1, 4, 4, 5, 5, 6, 6)},
+		persistent{currentTerm: 7, votedFor: 5, log: entries(1, 1, 1, 4)},
+		persistent{currentTerm: 6, log: entries(1, 1, 1, 4, 4, 5, 5, 6, 6, 6, 6)},
+		persistent{currentTerm: 7, votedFor: 5, log: entries(1, 1, 1, 4, 4, 5, 5, 6, 6, 6, 7, 7)},
+		persistent{currentTerm: 4, log: entries(1, 1, 1, 4, 4, 4, 4)},
+		persistent{currentTerm: 3, log: entries(1, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3)},
+	)
+	c.tracing = true
+	c.crash(5)
+	c.timeout(1)
+	for len(c.net) > 0 && c.nodes[1].role == Candidate {
+		c.deliver(0)
+	}
+	c.deliverAll()
+	c.propose(1, "y=8")
+	c.deliverAll()
+	c.restart(5)
+	c.heartbeat(1)
+	c.deliverAll()
+	dump(t, "figure7", c)
+}
+
+// The runs of TestFigure8 and TestFigure8WithoutCurrentTermCommitRule, each
+// carried to the end of its subtest (d) or (e), under each set of rules.
+func TestDumpFigure8(t *testing.T) {
+	for _, v := range []struct {
+		name string
+		r    rules
+	}{{"safe", safe}, {"no-commit-rule", noCurrentTermRule}, {"no-election-rule", noElectionRule}} {
+		for _, end := range []string{"d", "e"} {
+			c := tracedFigure8(v.r)
+			if end == "d" {
+				c.crash(1)
+				c.heal()
+				c.restart(5)
+				c.timeout(5)
+				c.deliverAll()
+				c.timeout(5)
+				c.deliverAll()
+				c.restart(1)
+				c.heartbeat(5)
+				c.deliverAll()
+				c.propose(5, "v=5")
+				c.deliverAll()
+				c.heartbeat(5)
+				c.deliverAll()
+			} else {
+				c.heartbeat(1)
+				c.deliverAll()
+				c.crash(1)
+				c.heal()
+				c.restart(5)
+				c.timeout(5)
+				c.deliverAll()
+				c.timeout(5)
+				c.deliverAll()
+				c.timeout(2)
+				c.deliverAll()
+				c.propose(2, "u=6")
+				c.deliverAll()
+				c.heartbeat(2)
+				c.deliverAll()
+			}
+			dump(t, "figure8-"+v.name+"-"+end, c)
+		}
+	}
+}
+
+// figure8 of scenario_test.go, traced from its first election on.
+func tracedFigure8(r rules) *cluster {
+	start := persistent{currentTerm: 1, log: []Entry{{Term: 1, Command: []byte("x=1")}}}
+	voted := persistent{currentTerm: 1, votedFor: 1, log: []Entry{{Term: 1, Command: []byte("x=1")}}}
+	c := newClusterFrom(1, voted, copyPersistent(voted), copyPersistent(voted), copyPersistent(start), copyPersistent(start))
+	c.tracing = true
+	for id := 1; id <= 5; id++ {
+		c.nodes[id].rules = r
+	}
+	c.timeout(1)
+	c.deliverAll()
+	c.partition([]int{1, 2}, []int{3, 4, 5})
+	c.propose(1, "y=2")
+	c.deliverAll()
+	c.crash(1)
+	c.heal()
+	c.timeout(5)
+	c.deliverAll()
+	c.partition([]int{5}, []int{1, 2, 3, 4})
+	c.propose(5, "z=3")
+	c.deliverAll()
+	c.crash(5)
+	c.heal()
+	c.restart(1)
+	c.partition([]int{1, 2, 3}, []int{4, 5})
+	c.timeout(1)
+	c.deliverAll()
+	c.timeout(1)
+	c.deliverAll()
+	c.propose(1, "w=4")
+	c.dropAll()
+	return c
+}

@@ -1,0 +1,76 @@
+/* The chapter films (src/films): the poster, the player, the transcript, and
+   the bare frame tools/films.ts photographs. Appended to the engine's
+   stylesheet after the book's theme (book.config.ts, css).
+
+   The film's tones (src/films/kit.ts, Tone) name the figure tokens, so a film
+   has the colors of the book's figures and follows the reader's theme with no
+   rules of its own for the dark one. Seal red (--fig-c8) is a decided value
+   and nothing else: the film's chrome is drawn in the ink tones. */
+:root {
+  --fm-paper: var(--fig-paper);
+  --fm-panel: var(--fig-panel);
+  --fm-rule: var(--rule-strong);
+  --fm-ink: var(--fig-ink);
+  --fm-ink2: var(--fig-ink-2);
+  --fm-ink3: var(--fig-ink-3);
+  --fm-decided: var(--fig-c8);
+  --fm-decidedSoft: var(--fig-decided-fill);
+  --fm-a: var(--fig-c1);
+  --fm-b: var(--fig-c2);
+  --fm-c: var(--fig-c3);
+  --fm-d: var(--fig-c7);
+  --fm-e: var(--fig-c4);
+  --fm-aSoft: color-mix(in srgb, var(--fig-c1) 15%, var(--fig-paper));
+  --fm-bSoft: color-mix(in srgb, var(--fig-c2) 15%, var(--fig-paper));
+  --fm-cSoft: color-mix(in srgb, var(--fig-c3) 15%, var(--fig-paper));
+  --fm-dSoft: color-mix(in srgb, var(--fig-c7) 15%, var(--fig-paper));
+  --fm-eSoft: color-mix(in srgb, var(--fig-c4) 15%, var(--fig-paper));
+  --fm-truth: var(--fig-good);
+  --fm-fault: var(--fig-bad);
+  --fm-mark: color-mix(in srgb, var(--fig-ink) 8%, var(--fig-paper));
+  --fm-point: var(--fig-c5);
+}
+
+/* The film sits right under the chapter's brief, framed like a figure. */
+.film { margin: 0.2em 0 1.8em; }
+.film-screen { position: relative; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: var(--fm-paper); border: 1px solid var(--rule); }
+.fm-svg { display: block; width: 100%; height: 100%; cursor: pointer; }
+.fm-svg text { font-family: var(--font-ui); }
+.fm-svg .fm-mono { font-family: var(--font-mono); white-space: pre; }
+.film-poster { all: unset; box-sizing: border-box; position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 0.7em; padding: 6% 8%; cursor: pointer; color: var(--fm-ink); font-family: var(--font-ui); }
+.film-poster-k { font: 600 13px/1.4 var(--font-ui); color: var(--fm-ink3); letter-spacing: 0.02em; }
+.film-poster-q { font: 700 clamp(16px, 3vw, 26px)/1.38 var(--font-ui); max-width: 30em; }
+.film-poster-play { display: inline-flex; align-items: center; gap: 0.45em; align-self: flex-start; margin-top: 0.3em; padding: 0.45em 1.05em 0.45em 0.85em; border-radius: 999px; background: var(--fm-ink); color: var(--fm-paper); font: 600 14px/1 var(--font-ui); }
+.film-poster:hover .film-poster-play, .film-poster:focus-visible .film-poster-play { background: var(--fm-ink2); }
+.film-poster:focus-visible { outline: 2px solid var(--ink-2); outline-offset: -4px; }
+/* The player writes these two in the page's language (src/films/words.ts). */
+.film-screen[data-loading]::after { content: attr(data-loading); position: absolute; right: 14px; bottom: 10px; font: 13px var(--font-ui); color: var(--ink-3); }
+.film-screen[data-error]::after { content: attr(data-error); position: absolute; left: 14px; bottom: 10px; font: 13px var(--font-ui); color: var(--fig-bad); }
+/* The controls are laid out like a figure's transport, in the poster's ink:
+   seal red stays with decided values, here as in the film. */
+.film-bar { display: flex; align-items: center; gap: 10px; margin-top: 8px; font: 12.5px/1 var(--font-ui); color: var(--ink-2); }
+.film-btn { display: inline-grid; place-items: center; width: 32px; height: 30px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.film-btn:hover { background: var(--bg-2); }
+.film-play { background: var(--fm-ink); color: var(--fm-paper); border-color: var(--fm-ink); }
+.film-play:hover { background: var(--fm-ink2); }
+.film-seek { flex: 1; min-width: 60px; accent-color: var(--fm-ink); }
+.film-time { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-3); }
+.film-cap { margin-top: 8px; font: 400 13.5px/1.45 var(--font-ui); color: var(--ink-2); }
+.film-cap a { margin-left: 0.4em; }
+.film-script { margin-top: 4px; font: 14px/1.65 var(--font-ui); color: var(--ink-2); }
+.film-script summary { cursor: pointer; font-size: 13px; color: var(--ink-3); }
+.film-script ol { margin: 0.6em 0 0; padding: 0; list-style: none; }
+.film-script li { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px; margin: 0 0 0.7em; }
+.film-script-t { font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.film-script-sec { margin-left: 0.6em; font-size: 12px; color: var(--ink-3); }
+.film-script-take { margin: 0.9em 0 0.3em; font-weight: 600; }
+.film-script ol.film-script-takeaways { list-style: decimal; padding-left: 1.4em; }
+.film-script ol.film-script-takeaways li { display: list-item; }
+.film:fullscreen { display: flex; flex-direction: column; justify-content: center; padding: 2vh 3vw; background: var(--bg); }
+.film:fullscreen .film-screen { max-height: 88vh; aspect-ratio: 16 / 9; margin: 0 auto; width: min(100%, 156vh); }
+.film:fullscreen .film-cap, .film:fullscreen .film-script { display: none; }
+
+/* The frame page (assets/film-frame.html): one film at 1280 × 720, light. */
+.film-frame-page { margin: 0; padding: 0; background: var(--fm-paper); }
+.film-frame { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; }
+.film-frame .fm-svg { width: 1280px; height: 720px; cursor: default; }

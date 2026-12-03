@@ -1,0 +1,87 @@
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S1
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S2
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+tick S3
+deliver RequestVote S1->S2 t1 last=(0,t0)
+deliver RequestVote S1->S3 t1 last=(0,t0)
+deliver RequestVote S2->S1 t1 last=(0,t0)
+deliver RequestVote S2->S3 t1 last=(0,t0)
+deliver RequestVote S3->S1 t1 last=(0,t0)
+deliver RequestVote S3->S2 t1 last=(0,t0)
+deliver RequestVoteReply S2->S1 t1 granted=false
+deliver RequestVoteReply S3->S1 t1 granted=false
+deliver RequestVoteReply S1->S2 t1 granted=false
+deliver RequestVoteReply S3->S2 t1 granted=false
+deliver RequestVoteReply S1->S3 t1 granted=false
+deliver RequestVoteReply S2->S3 t1 granted=false
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+tick all
+deliver RequestVote S1->S2 t2 last=(0,t0)
+deliver RequestVote S1->S3 t2 last=(0,t0)
+deliver RequestVoteReply S2->S1 t2 granted=true
+deliver RequestVoteReply S3->S1 t2 granted=true
+deliver AppendEntries S1->S2 t2 prev=(0,t0) entries=[] commit=0
+deliver AppendEntries S1->S3 t2 prev=(0,t0) entries=[] commit=0
+deliver AppendEntriesReply S2->S1 t2 success=true prev=0 match=0
+deliver AppendEntriesReply S3->S1 t2 success=true prev=0 match=0
+end:
+    S1 l t2 vote=1 commit=0 log=[]
+    S2 f t2 vote=1 commit=0 log=[]
+    S3 f t2 vote=1 commit=0 log=[]
+violations:
