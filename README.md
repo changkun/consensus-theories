@@ -24,10 +24,9 @@ Five parts, 29 chapters, a prologue, an epilogue, and a table of terms across fi
 
 ## Working on the book
 
-Node.js 24.2 or later, and [bookkit](https://github.com/changkun/bookkit) checked out beside
-this repository (`../bookkit`, with `npm ci` run in it). bookkit, the engine that builds the
-site, is not public yet, so for now the commands below run only where it is available; the
-pages, figures, tests and references can be read here without it.
+Node.js 24.2 or later, and [bookkit](https://github.com/changkun/bookkit), the engine that
+builds the site, checked out beside this repository (`../bookkit`, at the commit
+`book.config.ts` names, with `npm ci` run in it).
 
 ```bash
 npm install
