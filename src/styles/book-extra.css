@@ -87,6 +87,13 @@ figcaption { text-wrap: pretty; }
   .source-title code { overflow-wrap: break-word; }
 }
 
+/* A part page's chapter list: a title that wraps continues under its first line, beside
+   the number, as the chapter's summary below it does. */
+.part-chapters a { display: flex; }
+.part-ch-num { flex: none; width: 1.75em; min-width: 0; }
+.part-ch-title { text-wrap: balance; }
+.part-chapters p { margin-top: 5px !important; }
+
 /* The contents of the landing page: the columns stand further apart than the lines of
    one entry, and an entry that wraps keeps its lines closer together than two entries. */
 .book-toc { column-gap: 44px; line-height: 1.28; }
