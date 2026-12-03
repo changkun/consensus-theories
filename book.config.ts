@@ -3,7 +3,7 @@
 // <lang>/book.yml; this file holds the rest.
 
 import { defineBook } from "bookkit/config.ts";
-import { briefLabels, films, footerAuthor, lines } from "./src/hooks.ts";
+import { briefLabels, films, footerAuthor, head, lines } from "./src/hooks.ts";
 
 export default defineBook({
   bookkit: "542a388e2214db5d35c5e9fba8883818cb483484",
@@ -50,6 +50,10 @@ export default defineBook({
     org: { name: "Latere AI", url: "https://latere.ai", mark: "src/styles/latere-mark.svg" },
     source: false,
   },
-  // The footer names the author as each edition writes the name.
-  hooks: [briefLabels(), films(), footerAuthor({ en: "Changkun Ou" }), lines()],
+  // The footer names the author as each edition writes the name; `head` is given what a
+  // search result or a link preview says about a page that has no synopsis.
+  hooks: [briefLabels(), films(), footerAuthor({ en: "Changkun Ou" }), lines(), head({
+    zh: "群体如何在分歧中形成一致并继续前进：协议、投票、集体判断、组织，以及 AI 改变了什么。",
+    en: "How groups reach agreement amid disagreement and keep moving: protocols, voting, collective judgment, organizations, and what AI changes.",
+  })],
 });

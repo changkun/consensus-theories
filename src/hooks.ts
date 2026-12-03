@@ -30,6 +30,31 @@ export function briefLabels(): Hooks {
   };
 }
 
+// The book's name in full, title and subtitle, as an edition punctuates it.
+const fullName = (ed: EditionRender) => ed.book.subtitle ? `${ed.book.title}${ed.lang === "zh" ? "：" : ": "}${ed.book.subtitle}` : ed.book.title;
+
+// What a page says about itself in its head tags where the engine's defaults fall short
+// for this book. The landing page is titled by the book's title alone, which here is one
+// common word, so its title carries the name in full. A page without a synopsis (the
+// landing page, a part's opening, the bibliography) is described by the subtitle, which
+// here is a phrase that names the book's range, so it carries a sentence about the book.
+// A browser tab, a search result and a link preview show both.
+export function head(sentences: Record<string, string>): Hooks {
+  const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return {
+    html(html, p, ed) {
+      if (p.kind === "index") {
+        const name = attr(fullName(ed));
+        html = html.replace(/<title>[^<]*<\/title>/, `<title>${name}</title>`)
+          .replace(/(<meta property="og:title" content=")[^"]*(">)/, (_m, open, close) => open + name + close);
+      }
+      const s = sentences[ed.lang];
+      if (!s || p.meta.synopsis) return html;
+      return html.replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*(">)/g, (_m, open, close) => open + attr(s) + close);
+    },
+  };
+}
+
 // The footer's author line takes the name from book.config.ts, which has one
 // name for the book. An edition that writes the name differently is given here.
 export function footerAuthor(names: Record<string, string>): Hooks {
@@ -81,7 +106,8 @@ function filmMeta(p: Page, env: ChapterEnv, ed: EditionRender): FilmMeta {
     question,
     sections,
     next: next ? `${ui.chapter(next.num)}${sep}${plain(titles.get(next.href) ?? "")}` : undefined,
-    book: [book.title, book.author].filter(Boolean).join(" · "),
+    // A film may be watched away from the site, so its card names the book in full.
+    book: [fullName(ed), book.author].filter(Boolean).join(" · "),
     site: book.url?.replace(/^https?:\/\//, "").replace(/\/$/, ""),
   };
 }
