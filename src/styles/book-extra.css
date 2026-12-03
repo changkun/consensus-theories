@@ -37,26 +37,6 @@
 :lang(en) .fig-select .fig-ctl-name { flex-shrink: 0; }
 :lang(en) .fig-select select { min-width: 0; max-width: 100%; }
 
-/* The header's buttons. With two editions the header also carries the link to the other
-   language, so the theme takes one button: it shows the theme a click changes to (the
-   moon on a light page, the sun on a dark one). A reader who chose to follow the system
-   on another page of the site keeps that choice until they click here. On a phone every
-   button has the same height. */
-.topbar-site .theme-switch [data-theme-set="system"] { display: none; }
-:root:not([data-theme="dark"]) .topbar-site .theme-switch [data-theme-set="light"] { display: none; }
-:root[data-theme="dark"] .topbar-site .theme-switch [data-theme-set="dark"] { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] .topbar-site .theme-switch [data-theme-set="light"] { display: grid; }
-  :root[data-theme="system"] .topbar-site .theme-switch [data-theme-set="dark"] { display: none; }
-}
-.topbar-site .theme-switch button { width: 36px; color: var(--ink-2); }
-.topbar-site .theme-switch button[aria-pressed="true"] { background: none; border-color: var(--rule-strong); color: var(--ink-2); }
-.topbar-site .theme-switch button:hover { background: var(--bg-2); color: var(--ink); }
-@media (max-width: 440px) {
-  .topbar-site .lang-btn { height: 32px; min-width: 32px; }
-  .topbar-site .theme-switch button { width: 32px; }
-}
-
 /* Lines of text. No heading, contents entry, caption or paragraph ends in a line of one
    character (tools/lastline.ts measures it): running text avoids a short last line, and
    short texts that wrap (headings, entries of a contents list, captions, labels) are set
