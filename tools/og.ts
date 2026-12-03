@@ -5,9 +5,9 @@
 //
 // The engine draws this card itself (bookkit og-image <lang>) and that is how og-zh.png is
 // made. Its card gives the subtitle on the cover a column of 22 characters, which holds the
-// Chinese subtitle; the English one runs to four lines there and into the threads of the
-// cover art. This is the same card with the cover's subtitle set as the English page sets
-// it (src/styles/book-extra.css): across the cover, a little smaller, in two lines.
+// Chinese subtitle and breaks the English one in two. This is the same card with the
+// cover's subtitle set as the English page sets it (src/styles/book-extra.css): across the
+// cover, on one line.
 // Rerun after changing the cover, the title or the subtitle in en/book.yml.
 
 import { chromium } from "playwright-core";
@@ -52,9 +52,9 @@ const card = `<!doctype html><html lang="en"><head><meta charset="utf-8">
   .cover { position: relative; width: 340px; height: 510px; margin-left: 84px; flex: none; border-radius: 4px; overflow: hidden; color: #0d0d0d; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08); }
   .cover img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cover .t { position: absolute; top: 7.5%; left: 9%; right: 8%; }
-  .cover .a { font: 500 15px/1 Inter, sans-serif; color: #525252; margin-bottom: 22px; }
+  .cover .a { font: 500 15px/1 Inter, sans-serif; color: #525252; margin-bottom: 29px; }
   .cover .h { font: 600 37px/1.05 Inter, sans-serif; letter-spacing: -0.025em; }
-  .cover .s { font: 400 14px/1.35 Inter, sans-serif; color: #525252; margin-top: 14px; }
+  .cover .s { font: 400 15.5px/1.35 Inter, sans-serif; color: #525252; margin-top: 17px; }
   .text { margin-left: 72px; margin-right: 72px; }
   .title { font: 600 66px/1.08 Inter, sans-serif; letter-spacing: -0.025em; }
   .sub { font: 400 32px/1.3 Inter, sans-serif; color: #b4b4b4; margin-top: 22px; text-wrap: balance; }
