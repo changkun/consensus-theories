@@ -3,7 +3,7 @@
 The Raft consensus algorithm of Ongaro and Ousterhout, ["In Search of an Understandable
 Consensus Algorithm (Extended Version)"](https://raft.github.io/raft.pdf) (2014),
 implemented from the paper's Figure 2 and sections 5.1 to 5.4 for the book
-共识理论 (Consensus Theories), whose chapter on Raft walks through this code. It uses the
+共识 (Consensus), whose chapter on Raft walks through this code. It uses the
 Go standard library only.
 
 A `Node` is a deterministic state machine with no goroutines, timers, or I/O. The caller
