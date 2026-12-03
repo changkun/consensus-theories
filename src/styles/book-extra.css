@@ -15,10 +15,9 @@
 :lang(zh) .callout-aside .callout-label::after { content: " · 可跳过"; }
 :lang(en) .callout-aside .callout-label::after { content: " · optional"; }
 
-/* The English title and subtitle are longer than the Chinese ones; they stay above the
-   threads of the cover art. */
-:lang(en) .bc-author { margin-bottom: 6.5cqw; }
-:lang(en) .bc-sub { max-width: none; font-size: 4.1cqw; margin-top: 4cqw; }
+/* The English subtitle is longer than the engine's column of 22 characters and still
+   fits across the cover, so it stays on one line. */
+:lang(en) .bc-sub { max-width: none; }
 
 /* English headers and states run longer than the Chinese ones: on a wide screen a trace
    table's state columns may wrap, so the table fits the text column instead of scrolling
@@ -42,8 +41,7 @@
    language, so the theme takes one button: it shows the theme a click changes to (the
    moon on a light page, the sun on a dark one). A reader who chose to follow the system
    on another page of the site keeps that choice until they click here. On a phone every
-   button has the same height, and below 380px the English name of the book takes two
-   lines beside them. */
+   button has the same height. */
 .topbar-site .theme-switch [data-theme-set="system"] { display: none; }
 :root:not([data-theme="dark"]) .topbar-site .theme-switch [data-theme-set="light"] { display: none; }
 :root[data-theme="dark"] .topbar-site .theme-switch [data-theme-set="dark"] { display: none; }
@@ -57,9 +55,6 @@
 @media (max-width: 440px) {
   .topbar-site .lang-btn { height: 32px; min-width: 32px; }
   .topbar-site .theme-switch button { width: 32px; }
-}
-@media (max-width: 379px) {
-  :lang(en) .topbar-site .brand-name { white-space: normal; width: min-content; flex: none; font-size: 13px; line-height: 1.1; }
 }
 
 /* Lines of text. No heading, contents entry, caption or paragraph ends in a line of one
