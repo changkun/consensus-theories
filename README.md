@@ -1,4 +1,6 @@
-# 共识理论 (Consensus Theories)
+# 共识 (Consensus)
+
+从协议到制度 · From Protocols to Institutions
 
 A book on how a group of participants who disagree forms one decision and keeps going:
 machines that may fail, people with different preferences, judgments that may be wrong,
