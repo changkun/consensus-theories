@@ -130,8 +130,9 @@ photograph `assets/film-frame.html` in the headless Chromium that Playwright cac
 
 Beside each video the render writes what it was made from (`ch03.src.json`): hashes of the
 film with the book files it imports, of what the chapter tells it (title, question, section
-numbers and titles, next chapter), and of the shared film code. `make films` renders every
-film. `make preview` and `make deploy` build with `FILMS=.cache/films`: a chapter whose video
+numbers and titles, next chapter, and the book's name and author, which close the title
+card), and of the shared film code. A change to the book's title, subtitle or author
+therefore makes every video stale. `make films` renders every film. `make preview` and `make deploy` build with `FILMS=.cache/films`: a chapter whose video
 matches its film and chapter as committed links it (with a query that changes with the
 file), and the video is uploaded to `films/` beside the site. A video older than its film is
 not linked, fails the strict build, and is not uploaded; a chapter without a video still
