@@ -70,9 +70,9 @@ caches works: `~/Library/Caches/ms-playwright/chromium_headless_shell-*/...`).
   chapter, bibliography and sources, `check_text.py` checks the prose for what the build
   does not catch, `count.py` measures a chapter's length, `lastline.ts` measures in a browser whether a
   heading, a contents entry, a caption or a paragraph ends in a line of one character, `terms.ts` generates the list of
-  terms on `zh/terms.md` from the chapters' definitions, with `GLOSSARY.md`'s English where a
-  chapter gives none, and the same rows on `en/terms.md`, in the English chapters' words and
-  sorted by their English;
+  terms on `zh/terms.md` from the chapters' definitions, each Chinese term with its English
+  (`GLOSSARY.md`'s where a chapter gives none), and the English-only list of the same terms on
+  `en/terms.md`, in the English chapters' words and in alphabetical order;
   `parity.py` compares each English page with its original (front matter, headings, blocks,
   figures, formulas, references, citations, paragraphs per section, the fixed labels,
   leftover Chinese); `og.ts` draws the English link-preview image.
