@@ -190,7 +190,8 @@ original.
   the original writes in numerals, with the same precision and unit ("71%", "2 percentage
   points", "90 requests a week"); small counts the original writes in Chinese numerals may
   be spelled out. No Chinese characters and no full-width punctuation anywhere on the
-  page, the front matter and captions included (the terms page is the one exception).
+  page, the front matter and captions included, with no exception: the terms page and its
+  generated list of terms are English only.
 - **Ranges of steps, pages and chapters** take an en dash without spaces (steps 2–3,
   chapters 8–12), where the original writes 至.
 - **Headings** in sentence case ("Why a decision is never overturned"), with the
