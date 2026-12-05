@@ -43,8 +43,9 @@
 // above the glossary (@sec-terms-same-word); the test checks it. Every row of a word in that table is
 // named by its part, or by its chapter when two of its rows are in one part.
 //
-// The English edition's list has the same rows: the English term (with the same part or chapter
-// where the Chinese row names one), the Chinese term, and the same section. It is sorted by the
+// The English edition's list has the same rows in two columns, with no Chinese: the English term
+// (with the same part or chapter where the Chinese row names one) and the same section; two rows
+// that would print alike are printed once. It is sorted by the
 // English, ignoring case, a leading "the", and anything before the first Latin letter (a Greek
 // letter, a digit, a bracket), and grouped under that letter. Its English is the English
 // chapter's: a term the original glosses in German (**支配**（Herrschaft）) shows as GLOSSARY.md
@@ -559,14 +560,16 @@ export const enTerm = (r: Row) => (r.label ? `${r.en} (@${r.label})` : r.en);
 
 // The order of the English list, total so that the block is the same on every run: the English
 // key, then the English as written, the part or chapter (as the Chinese list orders them), the
-// section, and the Chinese term.
+// section, and the Chinese term (which the list does not print).
 export function compareEn(a: Row, b: Row): number {
   return EN_BASE.compare(enKey(a.en), enKey(b.en)) || EN_FULL.compare(a.en, b.en)
     || (a.label ?? "").localeCompare(b.label ?? "") || a.sec.localeCompare(b.sec)
     || COLLATOR.compare(sortKey(a.zh), sortKey(b.zh));
 }
 
-// The block of the English page: the same rows, sorted and grouped by their English.
+// The block of the English page: the same rows, sorted and grouped by their English, each with
+// its term and section only. Two rows that then print alike (two forms of one original word with
+// one English and one section) are printed once.
 export function blockEn(rs: Row[]): string {
   const sorted = [...rs].sort(compareEn);
   const groups = new Map<string, Row[]>();
@@ -575,8 +578,13 @@ export function blockEn(rs: Row[]): string {
   const cell = (s: string) => s.replace(/\|/g, "\\|");
   const out = [BEGIN_EN, ""];
   for (const l of letters) {
-    out.push(`### ${l === "#" ? "Symbols" : l} {#sec-terms-${l === "#" ? "symbols" : l.toLowerCase()}}`, "", "| Term | Chinese | See |", "|---|---|---|");
-    for (const r of groups.get(l)!) out.push(`| ${cell(enTerm(r))} | ${cell(r.zh)} | @${r.sec} |`);
+    out.push(`### ${l === "#" ? "Symbols" : l} {#sec-terms-${l === "#" ? "symbols" : l.toLowerCase()}}`, "", "| Term | See |", "|---|---|");
+    const printed = new Set<string>();
+    for (const r of groups.get(l)!) {
+      const row = `| ${cell(enTerm(r))} | @${r.sec} |`;
+      if (!printed.has(row)) out.push(row);
+      printed.add(row);
+    }
     out.push("");
   }
   out.push(END);

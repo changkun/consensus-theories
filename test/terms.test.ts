@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, relative } from "node:path";
 import {
-  BEGIN_EN, END, MEANINGS, PAGE, PAGE_EN, ROOT, blockEn, boldTerms, cleanEnglish, compareEn, definedInCell, enInitial,
+  BEGIN_EN, END, MEANINGS, PAGE, PAGE_EN, ROOT, blockEn, boldTerms, cleanEnglish, compareEn, definedInCell, enInitial, enTerm,
   enKey, englishRows, generate, glossVouched, glossaryEntries, headingTerm, inflected, initial, lines, matchingLine,
   partEnglish, plainEnglish, rows, sameEnglish, sameWordTable, scan, titleTerms, type Row,
 } from "../tools/terms.ts";
@@ -295,26 +295,30 @@ test("enKey and enInitial: the English list files by the first Latin letter afte
   }
 });
 
-test("blockEn: rows sorted by English without case, grouped by letter, the part or chapter carried over", () => {
+test("blockEn: rows sorted by English without case, grouped by letter, the part or chapter carried over, no Chinese", () => {
   const rs: Row[] = [
     { term: "议程（@sec-part-truth）", zh: "议程", label: "sec-part-truth", en: "agenda", sec: "sec-ja-framework" },
     { term: "沿用规则", zh: "沿用规则", en: "the adoption rule", sec: "sec-px-protocol" },
     { term: "博尔达计数", zh: "博尔达计数", en: "Borda count", sec: "sec-mj-borda" },
+    { term: "合流的", zh: "合流的", en: "confluent", sec: "sec-na-calm" },
     { term: "ε-共同知识", zh: "ε-共同知识", en: "ε-common knowledge", sec: "sec-cv-limits" },
     { term: "议程（@sec-part-preference）", zh: "议程", label: "sec-part-preference", en: "agenda", sec: "sec-mn-agenda" },
     { term: "最优反应", zh: "最优反应", en: "best response", sec: "sec-cv-focal" },
+    { term: "合流", zh: "合流", en: "confluent", sec: "sec-na-calm" },
   ];
   assert.deepEqual(blockEn(rs).split("\n"), [
     BEGIN_EN, "",
-    "### A {#sec-terms-a}", "", "| Term | Chinese | See |", "|---|---|---|",
-    "| the adoption rule | 沿用规则 | @sec-px-protocol |",
-    "| agenda (@sec-part-preference) | 议程 | @sec-mn-agenda |",
-    "| agenda (@sec-part-truth) | 议程 | @sec-ja-framework |", "",
-    "### B {#sec-terms-b}", "", "| Term | Chinese | See |", "|---|---|---|",
-    "| best response | 最优反应 | @sec-cv-focal |",
-    "| Borda count | 博尔达计数 | @sec-mj-borda |", "",
-    "### C {#sec-terms-c}", "", "| Term | Chinese | See |", "|---|---|---|",
-    "| ε-common knowledge | ε-共同知识 | @sec-cv-limits |", "",
+    "### A {#sec-terms-a}", "", "| Term | See |", "|---|---|",
+    "| the adoption rule | @sec-px-protocol |",
+    "| agenda (@sec-part-preference) | @sec-mn-agenda |",
+    "| agenda (@sec-part-truth) | @sec-ja-framework |", "",
+    "### B {#sec-terms-b}", "", "| Term | See |", "|---|---|",
+    "| best response | @sec-cv-focal |",
+    "| Borda count | @sec-mj-borda |", "",
+    // Two forms of one word of the original, with one English and one section, print as one row.
+    "### C {#sec-terms-c}", "", "| Term | See |", "|---|---|",
+    "| ε-common knowledge | @sec-cv-limits |",
+    "| confluent | @sec-na-calm |", "",
     END,
   ]);
 });
@@ -338,8 +342,9 @@ test("the English list has the Chinese list's rows, sorted by their English, and
   const zh = readFileSync(join(ROOT, PAGE), "utf8");
   const zhBlock = zh.slice(zh.indexOf("<!-- terms:begin"), zh.indexOf(END));
   const zhListed = zhBlock.split("\n").filter((l) => l.startsWith("| ") && !l.startsWith("| 术语"));
-  assert.equal(listed.length, rows.length);
-  assert.equal(listed.length, zhListed.length, "the English list and the Chinese list differ in length");
+  // Every row of the Chinese list; two that print alike in English are one line.
+  assert.equal(rows.length, zhListed.length, "the English rows and the Chinese list differ in length");
+  assert.equal(listed.length, new Set(rows.map((r) => `${enTerm(r)} @${r.sec}`)).size);
   const sorted = [...rows].sort(compareEn);
   for (let i = 1; i < sorted.length; i++) assert.ok(compareEn(sorted[i - 1], sorted[i]) < 0, `${sorted[i - 1].en} / ${sorted[i].en}`);
   // The list as written: each row under the letter of its English, in order of the English
