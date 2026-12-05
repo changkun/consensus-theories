@@ -5,10 +5,8 @@ From Protocols to Institutions
 A book on how a group of participants who disagree forms one decision and keeps going:
 machines that may fail, people with different preferences, judgments that may be wrong,
 organizations that decide again and again, and what cheap proposals from AI change.
-The Chinese edition is the original; the English edition follows it page by page.
 
-Published at https://changkun.de/consensus-theories/ (Chinese under `zh/`, English under
-`en/`; every page links to its counterpart).
+Published at https://changkun.de/consensus-theories/.
 
 ## Structure
 
@@ -42,7 +40,8 @@ caches works: `~/Library/Caches/ms-playwright/chromium_headless_shell-*/...`).
 
 ## Layout
 
-- `zh/`: the Chinese edition, one Markdown file per chapter, ordered by `zh/book.yml`.
+- `zh/`: the Chinese edition, which is the original: one Markdown file per chapter, ordered
+  by `zh/book.yml`.
 - `en/`: the English edition: the same pages at the same paths, with the same ids,
   figures, formulas, references and citations, paragraph for paragraph. A change to a page
   of the original is followed on its English page in the same change.
