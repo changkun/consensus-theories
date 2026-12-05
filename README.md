@@ -1,6 +1,6 @@
-# 共识 (Consensus)
+# Consensus
 
-从协议到制度 · From Protocols to Institutions
+From Protocols to Institutions
 
 A book on how a group of participants who disagree forms one decision and keeps going:
 machines that may fail, people with different preferences, judgments that may be wrong,
@@ -16,11 +16,11 @@ Five parts, 29 chapters, a prologue, an epilogue, and a table of terms across fi
 
 | Part | Decision problem | Chapters |
 |---|---|---|
-| I 协调 Coordination | any option will do, as long as all choose the same | 1 to 7 |
-| II 偏好 Preference | participants care which option is chosen | 8 to 13 |
-| III 真相 Truth | there is a right answer and participants may be wrong | 14 to 18 |
-| IV 组织与社会 Organizations and society | attention, legitimacy, and power over repeated decisions | 19 to 25 |
-| V AI 时代 The age of AI | proposals become cheap; AI as tool and as participant | 26 to 29 |
+| I Coordination | any option will do, as long as all choose the same | 1 to 7 |
+| II Preference | participants care which option is chosen | 8 to 13 |
+| III Truth | there is a right answer and participants may be wrong | 14 to 18 |
+| IV Organizations and society | attention, legitimacy, and power over repeated decisions | 19 to 25 |
+| V The age of AI | proposals become cheap; AI as tool and as participant | 26 to 29 |
 
 ## Working on the book
 
