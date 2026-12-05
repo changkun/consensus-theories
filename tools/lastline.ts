@@ -8,11 +8,12 @@
 // characters of its last line are counted from the end, and a block of two or more
 // lines whose last line holds at most one letter, digit, Han character or symbol is
 // reported. Punctuation does not count: a closing mark belongs to what stands before it.
-// Without pages, every page of the site is measured. Exit status 1 when anything is found.
+// Without pages, every page of the site is measured, except one that only redirects.
+// Exit status 1 when anything is found.
 // The browser is the headless Chromium that Playwright has cached (CHROME=/path overrides).
 
 import { chromium } from "playwright-core";
-import { existsSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, relative, resolve } from "node:path";
 
@@ -33,7 +34,9 @@ function pages(dir: string): string[] {
   for (const name of readdirSync(dir).sort()) {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) { if (name !== "assets" && name !== "films" && name !== "source") out.push(...pages(p)); }
-    else if (name.endsWith(".html")) out.push(relative(site, p));
+    // A page that only sends the reader on (the root, to the first edition) has no text
+    // to measure, and leaves while it is being measured.
+    else if (name.endsWith(".html") && !/<meta http-equiv="refresh"/.test(readFileSync(p, "utf8").slice(0, 600))) out.push(relative(site, p));
   }
   return out;
 }
