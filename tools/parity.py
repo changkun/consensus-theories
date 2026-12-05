@@ -49,8 +49,8 @@ BRIEF_LABELS = {
     '测量': 'Measurement', '陈述': 'Statement', '模型': 'Model', '推导': 'Derivation', '计算': 'Calculation',
     '定义': 'Definition', '算法': 'Algorithm', '例子': 'Example', '观察': 'Observation', '综述': 'Review',
 }
-# Pages where the translation shows Chinese on purpose (the table of terms gives both).
-CJK_ALLOWED = {'terms.md'}
+# Pages where the translation may show Chinese on purpose: none (the terms page included).
+CJK_ALLOWED = set()
 # With --complete a page's status must be the original's.
 STRICT_STATUS = '--complete' in sys.argv
 
