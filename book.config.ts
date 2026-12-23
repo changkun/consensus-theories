@@ -6,7 +6,7 @@ import { defineBook } from "bookkit/config.ts";
 import { briefLabels, films, footerAuthor, head, lines } from "./src/hooks.ts";
 
 export default defineBook({
-  bookkit: "9ad028e08c7d82760858d69e752e47dc8e9f3622",
+  bookkit: "716ef7d1ad06ba473e1a6e6ace50d7f9c2fdae01",
   // The Chinese edition is the original; the English one follows it.
   editions: ["zh", "en"],
   // A comma, a full stop or a parenthesis stays on the line of the formula it touches.
