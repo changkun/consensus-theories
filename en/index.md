@@ -25,6 +25,8 @@ The main branch of an open-source project can have only one version. The same ho
 
 More than one field studies this problem. Computer scientists study how a set of machines that may fail agrees on one value. Economists and political scientists study how the preferences of many people are combined into one collective choice. Philosophers and psychologists study the conditions under which a group's judgment comes closer to the truth than one person's. Sociologists and organization theorists study what attention, legitimacy, and power do when decisions follow one another. All these fields use words such as "consensus", "agreement", and "validity", yet they do not mean the same thing by them, and each is usually taught on its own.
 
+<!--UPDATED-->
+
 </div>
 </div>
 
