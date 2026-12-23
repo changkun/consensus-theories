@@ -34,6 +34,7 @@ Every part of the book has corrections, mostly to the conditions of theorems, qu
 - **Wording:** All pages were rewritten in both languages. Long sentences are split, terms are explained where they first appear, and the summary at the head of each chapter uses ordinary words.
 - **Figures and films:** The films of @sec-paxos, @sec-influence, and @sec-agenda were redrawn to match the corrected text. The first now says that safety does not depend on timing. The conclusions of the other two are now "may use less" and "often chosen".
 - **Figures and films:** The captions now explain every kind of line and mark in the figures. @fig-pt-calls no longer shows "1.00 > 1" when the two probabilities add up to 1.
+- **Website:** The book's address opens the edition in your browser's language.
 
 ## December 5, 2026 {#v-2026-12-05 .unnumbered}
 
