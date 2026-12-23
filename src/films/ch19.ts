@@ -393,7 +393,7 @@ export default film({
     // ---- 1. Attention is scarce -------------------------------------------------------
     {
       sec: "sec-ag-attention",
-      head: { zh: "先看到什么，就选到什么", en: "What is seen first is chosen" },
+      head: { zh: "先看到的，常常决定选择", en: "First seen is often chosen" },
       text: {
         zh: "Moot 每周能认真评审 40 个合并请求，现在收到 90 个。信息的丰富造成注意力的贫乏（Simon）。满意即止：依次搜索，找到达到期望水平的方案就停下。同样五个方案，顺序一换，选到的就不同。",
         en: "Moot's maintainers can review 40 pull requests a week with care; 90 now arrive. In Simon's words, \"a wealth of information creates a poverty of attention\". Satisficing: search one alternative at a time and stop at the first that meets the aspiration level. The same five alternatives in another order give another choice.",

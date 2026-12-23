@@ -829,12 +829,12 @@ export default film({
     // ---- 12. What looking at others does to information -------------------------------
     {
       sec: "sec-si-limits",
-      head: { zh: "互相参考，少用了信息", en: "Consulting, a group uses less" },
+      head: { zh: "互相参考，可能少用信息", en: "Consulting, a group may use less" },
       text: {
-        zh: "本章的模型只交换结论或数字，不交换理由。初始意见独立、方差相同时，反复平均只相当于 1/Σs² 个独立估计的平均；级联开始后，行动不再带信息。",
-        en: "The chapter's models exchange only conclusions or numbers, not reasons. If the initial opinions are independent with equal variances, repeated averaging is worth only the average of 1/Σs² independent estimates; once a cascade has started, actions carry no further information.",
+        zh: "本章模型只交换结论或数字，不交换理由。初始意见独立、方差相同而影响力不均时，反复平均只相当于 1/Σs² 个独立估计；级联开始后，行动不再带信息。",
+        en: "The chapter's models exchange only conclusions or numbers, not reasons. If the initial opinions are independent with equal variances and influence is unequal, repeated averaging is worth only the average of 1/Σs² independent estimates; once a cascade has started, actions carry no further information.",
       },
-      seconds: 20.5,
+      seconds: 21,
       draw(g, say) {
         // Averaging: 1/Σs² for the two five-person networks of scene 9.
         const worth = [equalWeights(5, ringEdges(5)), gjExample3(5, 0.2, 0.6)].map((T) => 1 / limitSd(influence(T)) ** 2);

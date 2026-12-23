@@ -613,8 +613,8 @@ export default film({
       sec: "sec-px-liveness",
       head: { zh: "相互打断的提议者", en: "Dueling proposers" },
       text: {
-        zh: "安全性是无条件的，活性不是。(1, X) 到达之前，P2 的准备请求 2 先到，A1、A2 不理会 (1, X)。P1 换编号 3 重新开始，又打断了 P2，如此往复。消息一条也没有丢，却没有任何提案被接受。",
-        en: "The safety of Paxos is unconditional; its liveness is not. Before (1, X) arrives, P2's prepare request 2 arrives first, and A1 and A2 ignore (1, X). P1 picks number 3 and starts again, interrupting P2 in turn, and so on. Not one message is lost, yet no proposal is accepted.",
+        zh: "安全性不依赖时序，活性依赖。(1, X) 到达之前，P2 的准备请求 2 先到，A1、A2 不理会 (1, X)。P1 换编号 3 重新开始，又打断了 P2，如此往复。消息一条也没有丢，却没有任何提案被接受。",
+        en: "Safety does not depend on timing; liveness does. Before (1, X) arrives, P2's prepare request 2 arrives first, and A1 and A2 ignore (1, X). P1 picks number 3 and starts again, interrupting P2 in turn, and so on. Not one message is lost, yet no proposal is accepted.",
       },
       seconds: 23.5,
       draw(g, say) {
@@ -677,6 +677,6 @@ export default film({
     { zh: "一个提案被多数接受者接受，它的值就被决定，此后编号更大的提案都带这个值。", en: "A proposal accepted by a majority of acceptors is decided, and every higher-numbered proposal carries its value." },
     { zh: "两个多数派必有公共成员，后来的提议者因此一定会收到接受过先前提案的接受者的回复。", en: "Two majorities share a member, so a later proposer always hears from an acceptor that accepted the earlier proposal." },
     { zh: "去掉沿用规则或承诺规则，同样的消息顺序会决定出两个值。", en: "Without the adoption rule or the promise rule, the same order of messages decides two values." },
-    { zh: "安全性是无条件的，活性不是。", en: "Safety is unconditional; liveness is not." },
+    { zh: "安全性不依赖时序，活性依赖。", en: "Safety does not depend on timing; liveness does." },
   ],
 });
