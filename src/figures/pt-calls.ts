@@ -33,7 +33,8 @@ const labels = {
     firstDown: "从 1 次到 3 次下降：容易问题的比例 e = {e} 低于门槛 {t}。",
     firstFlat: "从 1 次到 3 次不变：容易问题的比例 e = {e} 等于门槛 {t}。",
     riseFall: "p₁ + p₂ = {s} > 1：先升后降，n = {n} 时最好（{v}），此后降向极限 e。",
-    fall: "p₁ + p₂ = {s} > 1：从一次调用起一路下降，降向极限 e。",
+    fall: "{cond}：从一次调用起一路下降，降向极限 e。",
+    condMore: "p₁ + p₂ = {s} > 1", condEqLow: "p₁ + p₂ = 1 且 e < 1/2",
     rise: "{cond}：一路上升，升向极限 e。",
     fallRise: "p₁ + p₂ = {s} < 1：先降后升，回升向极限 e。",
     flat: "p₁ + p₂ = 1 且 e = 1/2：每一步都不变。",
@@ -48,7 +49,8 @@ const labels = {
     firstDown: "Down from 1 call to 3: the share of easy questions e = {e} is below the threshold {t}. ",
     firstFlat: "Unchanged from 1 call to 3: the share of easy questions e = {e} equals the threshold {t}. ",
     riseFall: "p₁ + p₂ = {s} > 1: up, then down; best at n = {n} ({v}), then down toward the limit e. ",
-    fall: "p₁ + p₂ = {s} > 1: down from one call on, toward the limit e. ",
+    fall: "{cond}: down from one call on, toward the limit e. ",
+    condMore: "p₁ + p₂ = {s} > 1", condEqLow: "p₁ + p₂ = 1 and e < 1/2",
     rise: "{cond}: up all the way, toward the limit e. ",
     fallRise: "p₁ + p₂ = {s} < 1: down, then up again toward the limit e. ",
     flat: "p₁ + p₂ = 1 and e = 1/2: no step changes anything. ",
@@ -74,7 +76,7 @@ function shapeText(p: P, sh: EasyHardShape, L: (typeof labels)[Lang]): string {
   const s = f2(p.p1 + p.p2);
   switch (sh.shape) {
     case "rise-fall": return tpl(L.riseFall, { s, n: sh.best, v: f3(acc(p, sh.best)) });
-    case "fall": return tpl(L.fall, { s });
+    case "fall": return tpl(L.fall, { cond: Math.abs(p.p1 + p.p2 - 1) < 1e-9 ? L.condEqLow : tpl(L.condMore, { s }) });
     case "fall-rise": return tpl(L.fallRise, { s });
     case "flat": return L.flat;
     default: return tpl(L.rise, { cond: p.p2 === 0 ? L.condZero : Math.abs(p.p1 + p.p2 - 1) < 1e-9 ? L.condEq : tpl(L.condLess, { s }) });
