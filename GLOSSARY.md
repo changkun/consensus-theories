@@ -146,7 +146,7 @@ surprisingly popular 方法没有通行的译名，第一次出现时写“surpr
 | 共同前缀 | common prefix | |
 | 链质量 | chain quality | |
 | 典型的执行 | typical execution | |
-| 扣住区块 | block withholding | |
+| 自私挖矿 | selfish mining | |
 | 抢先发送 | rushing | 对手看到本轮诚实方的消息之后再发自己的 |
 | 估计值 | estimate | Ben-Or 协议里进程当前持有的值，记作 $u$ |
 | 轮 / 回合 | phase / round | Ben-Or 协议的一轮含报告、提议两个回合 |
@@ -610,7 +610,7 @@ surprisingly popular 方法没有通行的译名，第一次出现时写“surpr
 | 成对多数一致 / 多数一致 / 赢家单调 | pairwise majority consistency / majority consistency / winner monotonicity | Ge 等人考察的公理 |
 | 克隆独立 | independence of clones | 加入一个与已有选项几乎相同的选项，不改变结果 |
 | 线性社会选择 | linear social choice | Ge 等人：效用是特征的线性函数时的聚合 |
-| 可由比例表示 | proportion-representable | Ge 等人 |
+| 可由比例表示 | proportion-representable | Siththaranjan 等人 |
 | 分布型偏好学习 | distributional preference learning (DPL) | Siththaranjan 等人 |
 | 宪法 AI | Constitutional AI | Bai 等人；开发者自己的报告 |
 | 越狱 / 后门 / 投毒 | jailbreak / backdoor / poisoning | 投毒是对训练数据的攻击，与标注者谎报分开说 |
