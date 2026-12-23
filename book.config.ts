@@ -6,7 +6,7 @@ import { defineBook } from "bookkit/config.ts";
 import { briefLabels, films, footerAuthor, head, lines } from "./src/hooks.ts";
 
 export default defineBook({
-  bookkit: "e5c29da42238a374ea37b99fa57399c0d7ec9058",
+  bookkit: "5a3ba6cc8661939f4bcc44c06aa2d14dc835a69b",
   // The Chinese edition is the original; the English one follows it.
   editions: ["zh", "en"],
   original: "zh",
