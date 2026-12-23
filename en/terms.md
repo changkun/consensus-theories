@@ -1,14 +1,14 @@
 ---
 status: done
-synopsis: "The different meanings of one word in each part, the concepts that correspond in the chapters' comparison tables, and an alphabetical list of the book's terms."
+synopsis: "What the same word means in each part, which concepts correspond in the chapters' comparison tables, and an alphabetical list of the book's terms."
 ---
 # Terms side by side {#sec-terms}
 
-Each chapter of this book uses the vocabulary of only one discipline, and the same word may mean something else in another part. This page puts the chapters' uses side by side for reference across chapters. It has three parts: the meanings of one word in each part, the concepts that correspond in the chapters' comparison tables, and an alphabetical list of the terms the chapters define. Each item points to the section that gives it and is not defined again here.
+Each chapter of this book uses the vocabulary of only one discipline, and the same word may mean something else in another part. This page puts the chapters' uses side by side for reference across chapters. It has three parts. The first gives the meanings of one word in each part, and the second the concepts that correspond in the chapters' comparison tables. The third is an alphabetical list of the terms the chapters define. Each item points to the section that gives it and is not defined again here.
 
 ## One word, different meanings {#sec-terms-same-word}
 
-@tbl-terms-same-word is arranged by word. Where a first cell gives several words, they are close in form, or English uses them for meanings that share one word in the original; each row names the one used there. Each row is one meaning of the word in one part and points to the section that gives this meaning; where one part has two meanings, they take two rows. The table lists only the parts in which the book gives the word a meaning.
+@tbl-terms-same-word is arranged by word. Some first cells give several words. These are close in form, or English uses them for meanings that share one word in the original, and each row names the one used there. Each row is one meaning of the word in one part and points to the section that gives this meaning; where one part has two meanings, they take two rows. The table lists only the parts in which the book gives the word a meaning.
 
 ::: {.table #tbl-terms-same-word title="The meanings of one word in each part"}
 | Word | Its meanings in each part |
@@ -25,7 +25,7 @@ Each chapter of this book uses the vocabulary of only one discipline, and the sa
 |  | In @sec-part-truth, unanimity: conviction requires all the jurors to vote to convict (@sec-jt-strategic); and the unanimity principle: a proposition that everyone accepts, the group accepts too (@sec-ja-arrow) |
 |  | In @sec-part-organization, consent decision-making, which turns on whether anyone in the circle objects (@sec-mg-consent); and the rules of Buchanan and Tullock, which require a given share of the members to consent to a collective action (@sec-vx-calculus) |
 | **Agreement**, **unanimity**, **consistency** | In @sec-part-coordination, agreement: no two correct processes decide different values (@def-im-consensus) |
-|  | In @sec-part-preference, unanimity: the voters' preferences are the same; it has no counterpart in the agreement of @sec-part-coordination (@sec-of-table) |
+|  | In @sec-part-preference, unanimity: the voters' preferences are the same; it does not correspond to the agreement of @sec-part-coordination (@sec-of-table) |
 |  | In @sec-part-truth, a consistent judgment set: some assignment of truth values makes all the accepted propositions true (@sec-ja-framework) |
 |  | In @sec-part-organization, mostly unanimity. @sec-no-agreement takes agreement in a broader sense: a group adopts only one decision on a matter, not necessarily unanimously. The "consistent" of the CALM theorem means that a program is confluent (@def-na-calm) |
 | **Validity** | In @sec-part-coordination, a constraint on the decided value: it is the input of some process (@def-im-consensus); stronger conditions are in @sec-validity |
@@ -104,7 +104,7 @@ These meanings cannot be exchanged between chapters. Where the same word appears
 
 ## Concepts that correspond {#sec-terms-correspondence}
 
-@tbl-terms-correspondence combines five comparison tables, arranged by grade: @tbl-of-terms, @tbl-na-terms, @tbl-mc-independence, @tbl-rv-terms, and @tbl-pt-compare. The grades follow the wording of @tbl-rv-terms: "Exact" means that in some model of this book the two sides are the same mathematical object; "Similar" means that the structures are close but the conditions differ; "None" means that a concept on one side has no counterpart on the other. @tbl-of-terms and @tbl-na-terms say "some model of this chapter", and @tbl-rv-terms and @tbl-pt-compare say "some model of this book". @tbl-mc-independence has no grades. It states only what is similar and what differs, without saying that the two are the same, and its four rows stand apart at the end of the table. The whole of @tbl-pt-compare is the book's reading. Each row's explanation is taken from the source table, and the parenthesis at the end points to that table, where the basis of each row is given.
+@tbl-terms-correspondence combines five comparison tables, arranged by grade: @tbl-of-terms, @tbl-na-terms, @tbl-mc-independence, @tbl-rv-terms, and @tbl-pt-compare. The grades follow the wording of @tbl-rv-terms. "Exact" means that in some model of this book the two sides are the same mathematical object. "Similar" means that the structures are close but the conditions differ. "None" means that nothing on the other side matches the concept. @tbl-of-terms and @tbl-na-terms say "some model of this chapter", and @tbl-rv-terms and @tbl-pt-compare say "some model of this book". @tbl-mc-independence has no grades. It states only what is similar and what differs, without saying that the two are the same, and its four rows stand apart at the end of the table. The whole of @tbl-pt-compare is the book's reading. Each row's explanation is taken from the source table, and the parenthesis at the end points to that table, where the basis of each row is given.
 
 ::: {.table #tbl-terms-correspondence title="Concepts in the chapters' comparison tables, arranged by grade"}
 | The concepts on the two sides | Grade; where the correspondence holds and where it does not (source table) |
@@ -138,10 +138,10 @@ These meanings cannot be exchanged between chapters. Where the same word appears
 | Byzantine fault (@sec-bz-problem) ↔ none on the side of preference | None: voters all have preferences, and there is no class whose motives are left out (@tbl-of-terms) |
 | None on the side of coordination ↔ manipulation (@sec-manipulation) | None: processes in a protocol have no preferences (@tbl-of-terms) |
 | Agreement ↔ unanimity | None: the same word in the original; agreement says that the processes' outputs are the same, unanimity that the voters' preferences are the same (@tbl-of-terms) |
-| Independence of faults (@sec-bz-motive) ↔ independence of irrelevant alternatives (@def-ar-swf) | None: the former is a premise of counting $f$, the latter a condition on aggregation rules (@tbl-of-terms) |
-| Honest ↔ sincere voting (@sec-mn-example) | None: the former means a correct node, the latter voting by one's own preferences (@tbl-of-terms) |
+| Independence of faults (@sec-bz-motive) ↔ independence of irrelevant alternatives (@def-ar-swf) | None: independence of faults is a premise of counting $f$, independence of irrelevant alternatives a condition on aggregation rules (@tbl-of-terms) |
+| Honest ↔ sincere voting (@sec-mn-example) | None: an honest node is a correct node, and sincere voting is voting by one's own preferences (@tbl-of-terms) |
 | Merge function ↔ none on the side of organization theory | None: in the sources in organization theory of @sec-no-agreement, there is no merge rule agreed in advance that is commutative and idempotent (@tbl-na-terms) |
-| Coordination (@def-na-calm) ↔ the coordination problem (@sec-prologue-three) | None: the same word; the former is machines communicating to make sure that all the relevant messages have been received, the latter is getting everyone onto the same option (@tbl-na-terms) |
+| Coordination (@def-na-calm) ↔ the coordination problem (@sec-prologue-three) | None: the same word; coordination of machines is communicating to make sure that all the relevant messages have been received, and the coordination problem is getting everyone onto the same option (@tbl-na-terms) |
 | Legitimacy (@sec-legitimacy) ↔ the values not decided in Paxos (@sec-px-protocol) | None: a protocol does not ask whether processes that proposed other values accept the outcome; an organization's losers can object or leave (@tbl-rv-terms) |
 | The meanings of consensus (@sec-meanings) ↔ agreement and validity (@def-im-consensus) | None: processes have no preferences and give no reasons (@tbl-rv-terms) |
 | Forking (@sec-vx-fork) ↔ conflicting entries in a follower's log being replaced (@sec-rf-replication) | None: a fork creates a second version; the replaced entries were never committed, and the log still has only one version (@tbl-rv-terms) |
@@ -152,13 +152,13 @@ These meanings cannot be exchanged between chapters. Where the same word appears
 | Averaging and the majority treat everyone alike ↔ anonymity (@def-mj-may) | Not graded. What is similar: neither looks at who gave an opinion. What differs: May's theorem takes anonymity as a requirement a rule should meet; in @sec-part-truth, markets weight people by money and forecasting tournaments by results (@tbl-mc-independence) |
 :::
 
-Four correspondences in the five tables are graded Exact, and two of them come from @tbl-pt-compare and are the book's reading. No pair of concepts is graded differently in two tables. Some concepts with similar names appear in two tables, but each time beside something different. @tbl-of-terms grades independence of faults and independence of irrelevant alternatives as None. @tbl-mc-independence places statistical independence beside independence of irrelevant alternatives. What is similar is that both are called independence and both rule out a kind of dependence; what differs is that one is a requirement on rules and the other an assumption about inputs. @tbl-of-terms grades Byzantine faults as having no counterpart on the side of preference, while @tbl-pt-compare grades them as the exact counterpart of Byzantine workers.
+Four correspondences in the five tables are graded Exact, and two of them come from @tbl-pt-compare and are the book's reading. No pair of concepts is graded differently in two tables. Some concepts with similar names appear in two tables, but each time beside something different. @tbl-of-terms grades independence of faults and independence of irrelevant alternatives as None. @tbl-mc-independence places statistical independence beside independence of irrelevant alternatives. What is similar is that both are called independence and both rule out a kind of dependence. What differs is that one is a requirement on rules and the other an assumption about inputs. @tbl-of-terms grades Byzantine faults as None on the side of preference, while @tbl-pt-compare grades them and Byzantine workers as Exact.
 
-Some comparison tables are not combined here. @tbl-vd-analogies carries concepts of @sec-part-coordination over to human organizations; every row is only an analogy, and none is graded. @tbl-pw-leader compares leaders in protocols and leaders in organizations item by item with the same grades (three Similar, two None), and the leaders row of @tbl-rv-terms summarizes it. @tbl-cp-modes and @tbl-pt-failures set the failure categories of two reports beside concepts of the earlier parts, and both are the book's reading. One side holds categories of failure, not concepts, and the tables state only what is close and where it does not hold, without grades, so they stay in their own chapters. @tbl-of-two-unanimities and @tbl-md-meanings compare concepts within one part, not across parts.
+Some comparison tables are not combined here. @tbl-vd-analogies carries concepts of @sec-part-coordination over to human organizations; every row is only an analogy, and none is graded. @tbl-pw-leader compares leaders in protocols and leaders in organizations item by item with the same grades (three Similar, two None), and the leaders row of @tbl-rv-terms summarizes it. @tbl-cp-modes and @tbl-pt-failures set the failure categories of two reports beside concepts of the earlier parts, and both are the book's reading. In these two tables, one side holds categories of failure, not concepts. The tables also state only what is close and where it does not hold, without grades. So they stay in their own chapters. @tbl-of-two-unanimities and @tbl-md-meanings compare concepts within one part, not across parts.
 
 ## The book's terms {#sec-terms-glossary}
 
-The tables below list the terms the chapters define, in alphabetical order and grouped by initial letter; the "See" column points to the section that gives the definition. Each term is written as its chapter prints it or, where the chapter prints no single form, as the book fixes it; where a source's own word is German, the German follows in brackets. For a word that appears in @tbl-terms-same-word, each row names its part, or its chapter where one part has two meanings. Where such a word has only one row, that row covers only the meaning named, and its use in other parts is in that table.
+The tables below list the terms the chapters define, in alphabetical order and grouped by initial letter; the "See" column points to the section that gives the definition. Each term is written as its chapter prints it or, where the chapter prints no single form, as the book fixes it. Where a source's own word is German, the German follows in brackets. For a word that appears in @tbl-terms-same-word, each row names its part, or its chapter where one part has two meanings. Where such a word has only one row, that row covers only the meaning named, and its use in other parts is in that table.
 
 <!-- terms:begin generated by tools/terms.ts from the chapters of zh/ and en/; not edited by hand: change a definition there, then run node tools/terms.ts -->
 
@@ -228,7 +228,6 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | bivalent | @sec-im-flp |
 | bivalent | @sec-ld-omega |
 | blank | @sec-ld-aae |
-| block withholding | @sec-bz-quality |
 | block-order fairness | @sec-of-cycle |
 | bogus value | @sec-vd-false |
 | Borda count | @sec-mj-borda |
@@ -456,6 +455,7 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | handshake | @sec-im-two-generals |
 | happened before | @sec-im-replication |
 | hard fork | @sec-vx-healthy |
+| hazard ratio | @sec-cp-shift |
 | heartbeat | @sec-rf-raft |
 | hedging | @sec-ld-random-priority |
 | herd behavior | @sec-si-cascade |
@@ -504,6 +504,7 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | intentional subject | @sec-ja-agency |
 | inter-agent misalignment | @sec-pt-failures |
 | inter-rater reliability | @sec-pt-failures |
+| interactive consistency | @sec-bz-problem |
 | interfere | @sec-ld-epaxos |
 | internal knowledge consistency | @sec-cv-limits |
 | internal network | @sec-of-cycle |
@@ -729,6 +730,7 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | propensity score | @sec-lg-justice |
 | proportional approval voting | @sec-al-committee |
 | proportional solution | @sec-bg-units |
+| proposal | @sec-px-problem |
 | proposer | @sec-px-problem |
 | proposition-wise majority | @sec-ja-framework |
 | proxy | @sec-lg-losers |
@@ -802,6 +804,7 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | selection algorithm | @sec-al-who |
 | self-managing work teams | @sec-pw-flat |
 | self-play | @sec-pt-debate |
+| selfish mining | @sec-bz-quality |
 | sequential attention | @sec-ag-sequential |
 | sequential equilibrium | @sec-bg-limits |
 | servers | @sec-rf-raft |
@@ -839,6 +842,7 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | state machine replication | @sec-im-replication |
 | State Machine Safety | @sec-rf-raft |
 | state-based | @sec-na-sec |
+| staticized group | @sec-mc-delphi |
 | stationary strategies | @sec-bg-limits |
 | step | @sec-im-flp |
 | strategic voting (@sec-part-truth) | @sec-jt-strategic |
@@ -891,7 +895,6 @@ The tables below list the terms the chapters define, in alphabetical order and g
 | trace | @sec-of-oligarchy |
 | tracking | @sec-mc-forecasters |
 | transient diversity | @sec-rv-zollman |
-| treatment | @sec-cp-shift |
 | triple-wise value restriction | @sec-ar-domain |
 | trusts | @sec-ld-omega |
 | truth-tracking | @sec-prologue-three |

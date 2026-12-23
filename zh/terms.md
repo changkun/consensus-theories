@@ -137,11 +137,11 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 副本的个数 $3f + 1$（@sec-bz-motive）↔ 同一模型的实例可以任意复制 | 相似（本书的解读）：人和进程的副本也可能一起出错；模型的复制可以让对错的相关任意接近 1，$f$ 不再是实际可能同时出错的数目（@tbl-pt-compare） |
 | 拜占庭故障（@sec-bz-problem）↔ 偏好一边没有 | 没有：投票者都有偏好，没有不问动机的一类（@tbl-of-terms） |
 | 协调一边没有 ↔ 操纵（@sec-manipulation） | 没有：协议里的进程没有偏好（@tbl-of-terms） |
-| 一致性（agreement）↔ 一致同意（unanimity） | 没有：同一个“一致”，前者说各进程的输出相同，后者说各投票者的偏好相同（@tbl-of-terms） |
-| 故障相互独立（@sec-bz-motive）↔ 无关选项独立（@def-ar-swf） | 没有：前者是计数 $f$ 的前提，后者是对聚合规则的条件（@tbl-of-terms） |
-| 诚实 ↔ 如实投票（@sec-mn-example） | 没有：前者即正确的节点，后者是按自己的偏好投票（@tbl-of-terms） |
+| 一致性（agreement）↔ 一致同意（unanimity） | 没有：同一个“一致”，一致性说各进程的输出相同，一致同意说各投票者的偏好相同（@tbl-of-terms） |
+| 故障相互独立（@sec-bz-motive）↔ 无关选项独立（@def-ar-swf） | 没有：故障独立是计数 $f$ 的前提，无关选项独立是对聚合规则的条件（@tbl-of-terms） |
+| 诚实 ↔ 如实投票（@sec-mn-example） | 没有：诚实的节点即正确的节点，如实投票是按自己的偏好投票（@tbl-of-terms） |
 | 合并函数 ↔ 组织理论一边没有 | 没有：@sec-no-agreement 的组织理论来源里，没有事先约定、可交换且幂等的合并规则（@tbl-na-terms） |
-| 协调（@def-na-calm）↔ 协调问题（@sec-prologue-three） | 没有：同一个词，前者是机器为确认收到全部相关的消息而通信，后者是让所有人落到同一个选项上（@tbl-na-terms） |
+| 协调（@def-na-calm）↔ 协调问题（@sec-prologue-three） | 没有：同一个词，机器的协调是为确认收到全部相关的消息而通信，协调问题是让所有人落到同一个选项上（@tbl-na-terms） |
 | 合法性（@sec-legitimacy）↔ Paxos 里没有被决定的值（@sec-px-protocol） | 没有：协议不问提出别的值的进程是否接受结果；组织的输家可以反对或离开（@tbl-rv-terms） |
 | 共识的几种含义（@sec-meanings）↔ 一致性与有效性（@def-im-consensus） | 没有：进程没有偏好，也不给理由（@tbl-rv-terms） |
 | 分叉（@sec-vx-fork）↔ 跟随者日志里冲突的条目被换掉（@sec-rf-replication） | 没有：分叉造出第二个版本；换掉的条目从未提交，日志仍只有一个版本（@tbl-rv-terms） |
@@ -152,9 +152,9 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 平均、多数对每个人一视同仁 ↔ 匿名性（@def-mj-may） | 不分级。相近：都不看是谁给出的意见。不同：May 定理把匿名性当作规则应当满足的要求；@sec-part-truth 里，市场按资金、预测竞赛按成绩给人不同的分量（@tbl-mc-independence） |
 :::
 
-五张表里严格的对应有四处，其中两处出自 @tbl-pt-compare，是本书的解读。同一对概念没有在两张表里得到不同的分级。名字相近、出现在两张表里的几对，另一边并不相同：@tbl-of-terms 判故障相互独立与无关选项独立没有对应，@tbl-mc-independence 把统计独立放在无关选项独立旁边，相近之处是名字都叫独立、都排除某种牵连，不同在于一个是对规则的要求，一个是对输入的假设；@tbl-of-terms 判拜占庭故障在偏好一边没有对应，@tbl-pt-compare 判它与拜占庭工作者严格对应。
+五张表里严格的对应有四处，其中两处出自 @tbl-pt-compare，是本书的解读。同一对概念没有在两张表里得到不同的分级。名字相近、出现在两张表里的几对，另一边并不相同。@tbl-of-terms 判故障相互独立与无关选项独立没有对应。@tbl-mc-independence 把统计独立放在无关选项独立旁边：相近之处是名字都叫独立、都排除某种牵连，不同在于一个是对规则的要求，一个是对输入的假设。@tbl-of-terms 判拜占庭故障在偏好一边没有对应，@tbl-pt-compare 判它与拜占庭工作者严格对应。
 
-另有几张对照表没有合进来。@tbl-vd-analogies 把 @sec-part-coordination 的概念放到人的组织里，每一行都只是类比，不分级。@tbl-pw-leader 逐项对照协议里的领导者和组织里的领导者，用的是同一套分级（三项相似、两项没有），@tbl-rv-terms 里领导者一行概括的就是它。@tbl-cp-modes 和 @tbl-pt-failures 把两份报告里的失败类别与前几部分的概念并排，都是本书的解读；一边是失败的类别，不是概念，表里也只写相近之处和不成立之处，不分级，所以留在各自的章里。@tbl-of-two-unanimities 和 @tbl-md-meanings 对照的是同一部分里的概念，不跨部分。
+另有几张对照表没有合进来。@tbl-vd-analogies 把 @sec-part-coordination 的概念放到人的组织里，每一行都只是类比，不分级。@tbl-pw-leader 逐项对照协议里的领导者和组织里的领导者，用的是同一套分级（三项相似、两项没有），@tbl-rv-terms 里领导者一行概括的就是它。@tbl-cp-modes 和 @tbl-pt-failures 把两份报告里的失败类别与前几部分的概念并排，都是本书的解读。这两张表的一边是失败的类别，不是概念；表里也只写相近之处和不成立之处，不分级。所以它们留在各自的章里。@tbl-of-two-unanimities 和 @tbl-md-meanings 对照的是同一部分里的概念，不跨部分。
 
 ## 中英文术语 {#sec-terms-glossary}
 
@@ -231,7 +231,6 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 重叠共识 | overlapping consensus | @sec-mg-overlapping |
 | 抽签 | sortition | @sec-allocation |
 | 除数法 | divisor method | @sec-al-apportionment |
-| 处理 | treatment | @sec-cp-shift |
 | 纯策略 | pure strategy | @sec-cv-focal |
 | 纯程序主义 | pure proceduralism | @sec-lg-tension |
 | 从众 | conformity | @sec-si-asch |
@@ -318,6 +317,7 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 分叉（@sec-part-organization） | fork | @sec-vx-fork |
 | 分发者 | dealer | @sec-vd-external |
 | 分裂 | split | @sec-si-bounded |
+| 风险比 | hazard ratio | @sec-cp-shift |
 | 峰度 | kurtosis | @sec-ag-punctuated |
 | 否决规则 | veto rule | @sec-mn-hard |
 | 否决者 | veto player | @sec-vx-veto |
@@ -440,6 +440,7 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 僵持 | impasse | @sec-bg-limit |
 | 奖励模型 | reward model | @sec-alignment-choice |
 | 交付 | deliver | @sec-of-cycle |
+| 交互一致性 | interactive consistency | @sec-bz-problem |
 | 角色 | Role | @sec-pw-flat |
 | 教义悖论 | doctrinal paradox | @sec-ja-paradox |
 | 接收顺序公平 | receive-order fairness | @sec-of-cycle |
@@ -457,6 +458,7 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 进程 | process | @sec-im-models |
 | 经历 | history | @sec-cv-lossy |
 | 精力分布 | energy distribution | @sec-ag-garbage |
+| 静态组 | staticized group | @sec-mc-delphi |
 | 局部机制 | local mechanism | @sec-al-who |
 | 拒绝 | reject | @sec-si-cascade |
 | 聚合规则 | aggregation rule | @sec-ja-framework |
@@ -493,7 +495,6 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 孔多塞循环 | Condorcet cycle | @sec-mj-cycle |
 | 孔多塞赢家 | Condorcet winner | @sec-mj-cycle |
 | 口头消息 | oral message | @sec-bz-bound |
-| 扣住区块 | block withholding | @sec-bz-quality |
 | 快路径 | fast path | @sec-ld-epaxos |
 | 宽度 | diameter | @sec-vd-approx |
 | 扩展合理代表性 | extended justified representation | @sec-al-jr |
@@ -727,6 +728,7 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 探索 | exploration | @sec-rv-march |
 | 逃离 | flight | @sec-ag-garbage |
 | 讨价还价 | bargaining | @sec-bg-problem |
+| 提案 | proposal | @sec-px-problem |
 | 提交 | commit | @sec-bz-pbft |
 | 提议者 | proposer | @sec-px-problem |
 | 调度 | schedule | @sec-im-flp |
@@ -938,6 +940,7 @@ synopsis: "同一个词在各部分的不同含义，各章对照表里相互对
 | 子博弈完美均衡 | subgame-perfect equilibrium | @sec-bg-alternating |
 | 字典序独裁 | lexicographic dictatorship | @sec-bg-nash |
 | 自动评分者 | autorater | @sec-md-delegates |
+| 自私挖矿 | selfish mining | @sec-bz-quality |
 | 自我对弈 | self-play | @sec-pt-debate |
 | 自我管理工作团队 | self-managing work teams | @sec-pw-flat |
 | 自由意志 | free will | @sec-of-oligarchy |
