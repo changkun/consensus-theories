@@ -51,7 +51,7 @@ const labels = {
     person: "{i}",
     cascade: "cascade: action ignores the signal", tie: "tie",
     tally: "{k} private signal{k:/s} point{k:s/} the right way; {c} {c:person chooses/people choose} correctly. ",
-    chartTitle: "Probability that a long line ends in the wrong cascade",
+    chartTitle: "Chance that a long line ends in the wrong cascade",
     xTitle: "accuracy of a private signal q", yTitle: "P(wrong cascade)",
     coinLine: "ties: coin (1992)", ownLine: "ties: own signal (2024)",
     atQ: "q = {q}: {v}",
