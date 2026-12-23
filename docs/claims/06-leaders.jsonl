@@ -21,14 +21,14 @@
 {"section": "sec-ld-benor", "claim": "永不终止的执行仍然存在，只是出现的概率为零", "key": "aspnes2003randomized", "locator": "第 3 节", "level": "full", "anchor": "these zero-probability executions continue to exist"}
 {"section": "sec-ld-benor", "claim": "Aguilera 与 Toueg 把相邻的两轮编成一组", "key": "aguilera1998correctness", "locator": "第 5 节", "level": "full", "anchor": "we group pairs of phases into epochs as follows"}
 {"section": "sec-ld-benor", "claim": "一组若是幸运的，这一组的第二轮或紧接着的一轮就统一于某个值", "key": "aguilera1998correctness", "locator": "第 5 节，引理 6", "level": "full", "anchor": "if epoch r is lucky then some value is (2r +1)-locked or (2r + 2)-locked"}
-{"section": "sec-ld-benor", "claim": "正确的进程不会一直卡在等待上，因为至少 $n - f$ 个进程正确", "key": "aguilera1998correctness", "locator": "第 5 节，引理 4", "level": "full", "anchor": "because at least n − f processes are correct and send the messages that this process is waiting for"}
+{"section": "sec-ld-benor", "claim": "正确的进程不会永远等下去，因为至少 $n - f$ 个进程正确", "key": "aguilera1998correctness", "locator": "第 5 节，引理 4", "level": "full", "anchor": "because at least n − f processes are correct and send the messages that this process is waiting for"}
 {"section": "sec-ld-benor", "claim": "每轮至多掷 $n$ 次硬币，所以一组幸运的概率至少是 $2^{-2n}$", "key": "aguilera1998correctness", "locator": "第 5 节，引理 7", "level": "full", "anchor": "that epoch r is lucky is at least 2−2n (because in each phase there are at most n queries"}
 {"section": "sec-ld-benor", "claim": "终止所需的期望回合数是 $O(2^{2n})$", "key": "aguilera1998correctness", "locator": "第 5 节", "level": "full", "anchor": "the expected number of rounds for termination is O(22n)"}
 {"section": "sec-ld-benor", "claim": "这个协议每一轮结束的概率都可能随进程数小到指数级，因而需要指数多的轮", "key": "aspnes2003randomized", "locator": "第 5.1 节", "level": "full", "anchor": "the algorithm terminates in any given round may be exponentially small as a function of the number of processes, requiring exponentially many rounds"}
 {"section": "sec-ld-benor", "claim": "无论对手能不能看到消息的内容", "key": "aspnes2003randomized", "locator": "第 5.1 节", "level": "full", "anchor": "Unfortunately, in either case the probability that the algorithm terminates"}
-{"section": "sec-ld-benor", "claim": "不借助密码学、对手可以在执行中挑选要控制的进程的异步模型", "key": "huang2022byzantine", "locator": "第 1 节，表 1", "level": "full", "anchor": "full-information (no crypto) asynchronous model against an adaptive adversary"}
+{"section": "sec-ld-benor", "claim": "表中的模型是异步的，不借助密码学，对手可以在执行中挑选要控制的进程", "key": "huang2022byzantine", "locator": "第 1 节，表 1", "level": "full", "anchor": "full-information (no crypto) asynchronous model against an adaptive adversary"}
 {"section": "sec-ld-benor", "claim": "Ben-Or 1983 年的协议容忍少于 $n/5$ 个拜占庭进程，期望轮数是 $n$ 的指数", "key": "huang2022byzantine", "locator": "表 1", "level": "full", "anchor": "f < n/5√ exp(n) / poly(n) Ben-Or 1983"}
-{"section": "sec-ld-benor", "claim": "拜占庭进程少于 $O(\\sqrt{n})$ 个时期望轮数是常数", "key": "huang2022byzantine", "locator": "表 1", "level": "full", "anchor": "Ben-Or 1983 f < O( n) O(1) / poly(n)"}
+{"section": "sec-ld-benor", "claim": "拜占庭进程的数目只有 $O(\\sqrt{n})$ 时，期望轮数是常数", "key": "huang2022byzantine", "locator": "表 1", "level": "full", "anchor": "Ben-Or 1983 f < O( n) O(1) / poly(n)"}
 {"section": "sec-ld-benor", "claim": "Bracha 1984 年的协议把容忍的数目提高到少于 $n/3$，期望轮数仍是 $n$ 的指数", "key": "huang2022byzantine", "locator": "表 1", "level": "full", "anchor": "Bracha 1984 f < n/3 exp(n) / poly(n)"}
 {"section": "sec-ld-benor", "claim": "$f \\ge n/3$ 时，即使用随机化也做不到", "key": "huang2022byzantine", "locator": "表 1", "level": "full", "anchor": "f ≥ n/3 impossible, even with randomization"}
 {"section": "sec-ld-benor", "claim": "这两个协议的进程各自掷独立的硬币", "key": "huang2022byzantine", "locator": "第 2.1.2 节", "level": "full", "anchor": "implement Coin-Flip by each process privately flipping an independent, unbiased coin"}
@@ -53,7 +53,7 @@
 {"section": "sec-ld-omega", "claim": "$\\mathcal{W}$ 可以犯无穷多次错误", "key": "chandra1996weakest", "locator": "第 1.1 节", "level": "full", "anchor": "The failure detector W can make an infinite number of mistakes"}
 {"section": "sec-ld-omega", "claim": "它可以反复把一个正确的进程加入又移出怀疑名单", "key": "chandra1996weakest", "locator": "第 1.1 节", "level": "full", "anchor": "it can forever add and then remove some correct processes from the lists of suspects"}
 {"section": "sec-ld-omega", "claim": "某些正确的进程甚至可以在整个执行中一直被其他所有进程误认为已经崩溃", "key": "chandra1996weakest", "locator": "第 1.1 节", "level": "full", "anchor": "some correct processes may be erroneously suspected to have crashed by all the other processes throughout the entire execution"}
-{"section": "sec-ld-omega", "claim": "原文说进程信任（trusts）这个进程，即它目前认为这个进程是正确的", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "that p currently considers to be correct; we say that p trusts q"}
+{"section": "sec-ld-omega", "claim": "原文说，进程信任（trusts）Ω 报给它的那个进程，即目前认为那个进程是正确的", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "that p currently considers to be correct; we say that p trusts q"}
 {"section": "sec-ld-omega", "claim": "原文只用这个字母称呼它，没有给它起名字，也没有用“领导者”这个词", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "To prove our result, we first define a new failure detector, denoted"}
 {"section": "sec-ld-omega", "claim": "存在一个时刻，此后所有正确的进程一直信任同一个正确的进程", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "There is a time after which all the correct processes always trust the same correct process"}
 {"section": "sec-ld-omega", "claim": "在那之前，输出可以随时变化，不同的进程可以信任不同的进程", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "p may trust different processes at different times"}
@@ -66,14 +66,14 @@
 {"section": "sec-ld-omega", "claim": "$\\Omega \\succeq_{\\mathcal{E}} \\mathcal{W}$（原文定理 1）", "key": "chandra1996weakest", "locator": "第 5 节，定理 1", "level": "full", "anchor": "Theorem 1: For all environments E"}
 {"section": "sec-ld-omega", "claim": "因而第 1 条中的 $D$ 也满足 $D \\succeq_{\\mathcal{E}} \\mathcal{W}$（原文推论 3）", "key": "chandra1996weakest", "locator": "第 5 节，推论 3", "level": "full", "anchor": "Corollary 3: For all environments E, if a failure detector D can be used to solve Consensus in E, then D"}
 {"section": "sec-ld-omega", "claim": "则 $\\mathcal{W}$ 是能在 $\\mathcal{E}$ 中解决共识的最弱的失效检测器（原文定理 4）", "key": "chandra1996weakest", "locator": "第 5 节，定理 4", "level": "full", "anchor": "in which n > 2f, W is the weakest failure detector that can be used to solve Consensus in E"}
-{"section": "sec-ld-omega", "claim": "$n \\le 2f$ 时，能用来解决共识的失效检测器都严格强于 $\\mathcal{W}$", "key": "chandra1996weakest", "locator": "第 1.3 节", "level": "full", "anchor": "if n ≤ 2f, any failure detector that can be used to solve Consensus must be strictly stronger than W"}
+{"section": "sec-ld-omega", "claim": "$n \\le 2f$，则能用来解决共识的失效检测器都严格强于 $\\mathcal{W}$", "key": "chandra1996weakest", "locator": "第 1.3 节", "level": "full", "anchor": "if n ≤ 2f, any failure detector that can be used to solve Consensus must be strictly stronger than W"}
 {"section": "sec-ld-omega", "claim": "$\\mathcal{W}$ 足以解决共识，当且仅当 $n > 2f$", "key": "chandra1996weakest", "locator": "第 1.3 节", "level": "full", "anchor": "W is sufficient to solve Consensus in asynchronous systems if and only if n > 2f"}
 {"section": "sec-ld-omega", "claim": "每个进程定期把怀疑名单设为除了它信任的进程 $\\ell$ 以外的全部进程", "key": "chandra1996weakest", "locator": "第 5 节，定理 1 的证明", "level": "full", "anchor": "Each process p periodically sets outputp"}
 {"section": "sec-ld-omega", "claim": "把“哪个进程在什么之后看到了什么值”记成一张有向无环图，并把图发给所有进程", "key": "chandra1996weakest", "locator": "第 6.1 节", "level": "full", "anchor": "processes construct a directed acyclic graph (DAG) that represents a \"sampling\" of failure detector values"}
 {"section": "sec-ld-omega", "claim": "每个正确的进程都得到同一张无穷图的越来越大的有限部分", "key": "chandra1996weakest", "locator": "第 6.1 节", "level": "full", "anchor": "every correct process can construct ever increasing finite approximations of the same (infinite) limit DAG G"}
 {"section": "sec-ld-omega", "claim": "原文取 $n + 1$ 个初始配置，第 $i$ 个配置中进程 1 至 $i$ 的输入是 1，其余是 0", "key": "chandra1996weakest", "locator": "第 6.2 节", "level": "full", "anchor": "denote the initial configuration of Consensusp in which the initial values of"}
-{"section": "sec-ld-omega", "claim": "或者第 $i - 1$ 棵的根是 0-价的而第 $i$ 棵的根是 1-价的", "key": "chandra1996weakest", "locator": "第 6.3 节", "level": "full", "anchor": "Index i is critical if the root of"}
-{"section": "sec-ld-omega", "claim": "后一种情形中进程 $i$ 一定是正确的", "key": "chandra1996weakest", "locator": "第 6.3 节", "level": "full", "anchor": "is monovalent critical, we shall prove that pi must be correct"}
+{"section": "sec-ld-omega", "claim": "第 $i - 1$ 棵的根是 0-价的而第 $i$ 棵的根是 1-价的", "key": "chandra1996weakest", "locator": "第 6.3 节", "level": "full", "anchor": "Index i is critical if the root of"}
+{"section": "sec-ld-omega", "claim": "这时进程 $i$ 一定是正确的", "key": "chandra1996weakest", "locator": "第 6.3 节", "level": "full", "anchor": "is monovalent critical, we shall prove that pi must be correct"}
 {"section": "sec-ld-omega", "claim": "如果它崩溃了，没有进程能弄清它有没有走那决定结果的一步，也就没有进程能做出决定", "key": "chandra1996weakest", "locator": "第 6.4 节", "level": "full", "anchor": "if p crashes, then no process can figure out whether p has taken the step that determines the decision value"}
 {"section": "sec-ld-omega", "claim": "第 1、2 条对任何环境都成立", "key": "chandra1996weakest", "locator": "第 5 节", "level": "full", "anchor": "This result holds for any environment E"}
 {"section": "sec-ld-omega", "claim": "共识的有效性只在一处用到", "key": "chandra1996weakest", "locator": "第 7.3 节", "level": "full", "anchor": "The only use of the validity property is in the proof of Lemma 16"}
@@ -83,7 +83,7 @@
 {"section": "sec-ld-omega", "claim": "可以用越来越长的超时实现“最终没有正确的进程被怀疑”", "key": "chandra1996weakest", "locator": "第 7.2 节", "level": "full", "anchor": "This can be done by using timeouts of increasing length"}
 {"section": "sec-ld-omega", "claim": "超时增长到超过那个未知的上界之后，正确的进程就不再被怀疑", "key": "chandra1996weakest", "locator": "第 7.2 节", "level": "full", "anchor": "once the timeout period has been increased sufficiently to exceed the unknown maximum delay"}
 {"section": "sec-ld-rotate", "claim": "Mencius 让服务器轮流当领导者", "key": "mao2008mencius", "locator": "第 4.2 节", "level": "full", "anchor": "We instead have servers take"}
-{"section": "sec-ld-rotate", "claim": "日志的位置事先按编号轮流分给 $n$ 个服务器", "key": "mao2008mencius", "locator": "第 4.2 节", "level": "full", "anchor": "scheme assigns instance cn + p to server p"}
+{"section": "sec-ld-rotate", "claim": "这些位置事先按编号轮流分给 $n$ 个服务器", "key": "mao2008mencius", "locator": "第 4.2 节", "level": "full", "anchor": "scheme assigns instance cn + p to server p"}
 {"section": "sec-ld-rotate", "claim": "其他服务器在这个位置上只能提议空操作", "key": "mao2008mencius", "locator": "第 4.2 节", "level": "full", "anchor": "propose any command (including no-op); the others can"}
 {"section": "sec-ld-rotate", "claim": "只靠轮流，提交的速度就是最慢的服务器的速度", "key": "mao2008mencius", "locator": "第 4.3 节", "level": "full", "anchor": "and so Rule 1 commits requests at the rate"}
 {"section": "sec-ld-rotate", "claim": "服务器看到别人提议了更靠后的位置，就为自己此前没用的位置提议空操作（论文称为 SKIP）", "key": "mao2008mencius", "locator": "第 4.3 节", "level": "full", "anchor": "With Rule 2, slow servers skip their turns"}
@@ -102,10 +102,10 @@
 {"section": "sec-ld-epaxos", "claim": "否则再走一轮 Paxos 的接受阶段，称为慢路径", "key": "moraru2013there", "locator": "第 4.3 节", "level": "full", "anchor": "the additional Phase 2 (the Paxos-Accept phase)"}
 {"section": "sec-ld-epaxos", "claim": "论文图 1 的两条冲突命令中就有一条走了慢路径", "key": "moraru2013there", "locator": "图 1", "level": "full", "anchor": "C3 and C4 (right) interfere, so one (C3) will be committed on the slow"}
 {"section": "sec-ld-epaxos", "claim": "执行前还要按依赖关系给命令排序", "key": "moraru2013there", "locator": "第 4.3 节", "level": "full", "anchor": "Find the strongly connected components, sort them"}
-{"section": "sec-ld-random-priority", "claim": "它只用各节点私有的硬币，不需要选领导者、视图切换或共享硬币的初始化", "key": "ford2020que", "locator": "第 1 节", "level": "full", "anchor": "This algorithm relies on neither leader-election"}
+{"section": "sec-ld-random-priority", "claim": "它只用各节点私有的硬币，不需要选领导者、视图切换（更换领导者的步骤）或共享硬币的初始化", "key": "ford2020que", "locator": "第 1 节", "level": "full", "anchor": "This algorithm relies on neither leader-election"}
 {"section": "sec-ld-random-priority", "claim": "每个节点用私有的随机数给自己的提议定一个优先级，再从收到的提议中挑优先级最高的", "key": "ford2020que", "locator": "第 4.2 节，算法 1", "level": "full", "anchor": "choose proposal priority using private randomness"}
 {"section": "sec-ld-random-priority", "claim": "QSC 假设节点按锁步（lock-step）同步广播", "key": "ford2020que", "locator": "摘要", "level": "full", "anchor": "It relies on \"lock-step\" synchronous"}
-{"section": "sec-ld-random-priority", "claim": "再用门限逻辑时钟（threshold logical clock，TLC）在异步网络上实现这种锁步", "key": "ford2020que", "locator": "摘要", "level": "full", "anchor": "but can run atop a threshold logical clock (TLC)"}
+{"section": "sec-ld-random-priority", "claim": "异步网络上没有这样的同步，论文用门限逻辑时钟（threshold logical clock，TLC）来实现它", "key": "ford2020que", "locator": "摘要", "level": "full", "anchor": "but can run atop a threshold logical clock (TLC)"}
 {"section": "sec-ld-random-priority", "claim": "$n \\ge 3f$、至多 $f$ 个节点崩溃时", "key": "ford2020que", "locator": "第 1 节", "level": "full", "anchor": "with n ≥ 3f nodes where at most f nodes can fail"}
 {"section": "sec-ld-random-priority", "claim": "在其中一种 TLC 实现（TLCB）上", "key": "ford2020que", "locator": "第 1 节", "level": "full", "anchor": "QSC atop TLCB (atop TLCR) ensures that each consen"}
 {"section": "sec-ld-random-priority", "claim": "每一轮至少有 1/3 的概率提交，期望三轮", "key": "ford2020que", "locator": "第 1 节", "level": "full", "anchor": "round enjoys at least a 1/3 probability of successful"}
@@ -116,7 +116,6 @@
 {"section": "sec-ld-random-priority", "claim": "私密是为了藏起优先级", "key": "ford2020que", "locator": "第 4.3.2 节", "level": "full", "anchor": "of the random priority values contained in the propos"}
 {"section": "sec-ld-random-priority", "claim": "QSC 的活性依赖于网络安排消息时与提议的内容无关", "key": "ford2020que", "locator": "第 4.3.2 节", "level": "full", "anchor": "QSC's liveness depends on the network scheduling"}
 {"section": "sec-ld-random-priority", "claim": "论文也允许改为直接假设安排消息的对手看不到内容", "key": "ford2020que", "locator": "第 2.1 节", "level": "full", "anchor": "that the network adversary is content-oblivious"}
-{"section": "sec-ld-random-priority", "claim": "Tennage 等人的 QuePaxa 发表在 2023 年的 SOSP 上", "key": "tennage2023quepaxa", "locator": "首页", "level": "full", "anchor": "SOSP '23, October 23–26, 2023"}
 {"section": "sec-ld-random-priority", "claim": "用的也是随机优先级", "key": "tennage2023quepaxa", "locator": "第 4.1 节", "level": "full", "anchor": "Each replica attaches a random local"}
 {"section": "sec-ld-random-priority", "claim": "副本在三次广播中交换带优先级的提议集合，每次只等多数副本的回复", "key": "tennage2023quepaxa", "locator": "第 4.1 节", "level": "full", "anchor": "in three successive tcast steps"}
 {"section": "sec-ld-random-priority", "claim": "第三次广播给每个副本一个集合，论文称为 universal set", "key": "tennage2023quepaxa", "locator": "第 4.1 节", "level": "full", "anchor": "a universal proposal set"}
@@ -155,10 +154,10 @@
 {"section": "sec-ld-dag", "claim": "协议用三种状态在两个值 x、y 之间达成一致", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "with states Q = {b, x, y}. The state b is the blank"}
 {"section": "sec-ld-dag", "claim": "只有 $j$ 可能改变状态", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "changes at most the responder's state"}
 {"section": "sec-ld-dag", "claim": "原文把空白记作 b", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "The state b is the blank"}
-{"section": "sec-ld-dag", "claim": "从不全是空白的状态出发，永远到不了全是空白，因为没有一次相遇能消去最后一个 x 或 y", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "because no interaction can eliminate the last x or"}
+{"section": "sec-ld-dag", "claim": "从不全是空白的状态出发，永远到不了全是空白", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "because no interaction can eliminate the last x or"}
 {"section": "sec-ld-dag", "claim": "原文把这个过程比作两种传染病相互竞争，又能抵消对方的进展", "key": "angluin2008simple", "locator": "第 3 节", "level": "full", "anchor": "epidemics, x's and y's, with the ability to reverse each"}
 {"section": "sec-ld-dag", "claim": "从任何不全是空白的状态出发，以高概率在 $O(n \\log n)$ 步之内到达全是 x 或全是 y", "key": "angluin2008simple", "locator": "第 4 节，定理 1", "level": "full", "anchor": "either all x tokens or all y tokens within O(n log n)"}
-{"section": "sec-ld-dag", "claim": "如果开始时多数一方比少数一方多出 $\\omega(\\sqrt{n} \\log n)$ 个，那么以高概率到达的是多数一方的值", "key": "angluin2008simple", "locator": "第 5 节，定理 2", "level": "full", "anchor": "mate majority protocol converges to the initial majority"}
+{"section": "sec-ld-dag", "claim": "如果开始时多数一方比少数一方多出 $\\omega(\\sqrt{n} \\log n)$ 个，即这个差距随 $n$ 增长得比 $\\sqrt{n} \\log n$ 更快，那么以高概率到达的是多数一方的值", "key": "angluin2008simple", "locator": "第 5 节，定理 2", "level": "full", "anchor": "mate majority protocol converges to the initial majority"}
 {"section": "sec-ld-dag", "claim": "对任意固定的 $a > 0$（原文记作 $c$），$n$ 足够大时，步数超过 $(6769 + 6773a)\\, n \\log n + 2552\\, n$ 的概率至多是 $5n^{-a}$", "key": "angluin2008simple", "locator": "第 4 节，定理 1", "level": "full", "anchor": "6769n log n + 6773cn log n + 2552n] ≤ 5n−c"}
 {"section": "sec-ld-dag", "claim": "作者提醒，这些常数往往是粗略的高估", "key": "angluin2008simple", "locator": "第 4 节", "level": "full", "anchor": "are gross overestimates, and that from simulation we"}
 {"section": "sec-ld-dag", "claim": "他们模拟了两族难收敛的初始状态，期望步数似乎小于 $4n \\log n$", "key": "angluin2008simple", "locator": "第 4 节", "level": "full", "anchor": "seems to be less than 4n log n from two challenging"}
@@ -172,7 +171,7 @@
 {"section": "sec-ld-dag", "claim": "消息延迟被假设服从指数分布", "key": "teamrocket2019scalable", "locator": "第 2 节", "level": "full", "anchor": "we fix the distribution of message delay"}
 {"section": "sec-ld-dag", "claim": "对手不能安排正确节点之间的通信", "key": "teamrocket2019scalable", "locator": "第 2 节", "level": "full", "anchor": "schedule or modify communication between correct"}
 {"section": "sec-ld-limits", "claim": "共识要求每一次执行都终止", "key": "chandra1996weakest", "locator": "第 3 节", "level": "full", "anchor": "uses failure detector D to solve Consensus in environment E if every run"}
-{"section": "sec-ld-limits", "claim": "就让进程轮流当协调者，轮到一个正确的协调者、并且它在协调期间没有被怀疑时，就达成共识", "key": "chandra1996weakest", "locator": "第 1.1 节，脚注 3", "level": "full", "anchor": "In that algorithm processes are cyclically elected as"}
+{"section": "sec-ld-limits", "claim": "它就让进程轮流当协调者，轮到一个正确的协调者、并且它在协调期间没有被怀疑时，就达成共识", "key": "chandra1996weakest", "locator": "第 1.1 节，脚注 3", "level": "full", "anchor": "In that algorithm processes are cyclically elected as"}
 {"section": "sec-ld-limits", "claim": "允许服务器崩溃后恢复", "key": "mao2008mencius", "locator": "第 4.1 节", "level": "full", "anchor": "that servers fail by crashing and can later recover"}
 {"section": "sec-ld-limits", "claim": "少于一半的副本出故障、消息最终能在接收方超时之前送到时，每个无故障的副本最终都会提交命令", "key": "moraru2013there", "locator": "第 4.2 节", "level": "full", "anchor": "eventually go through before recipients time out"}
 {"section": "sec-ld-limits", "claim": "论文说它的活性与 Paxos 相同", "key": "moraru2013there", "locator": "第 4.2 节，脚注 2", "level": "full", "anchor": "Paxos provides the same liveness guarantees"}

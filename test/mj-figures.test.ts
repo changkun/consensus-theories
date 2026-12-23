@@ -169,7 +169,7 @@ test("peaks on Moot's three items: every axis has a valley, and it moves to anot
   let p = PEAK_STATES[1];
   const f0 = facts(p);
   assert.deepEqual(f0.valley, { voter: 5, option: 1 }); // the voter who ranks C, A, B: B is a valley
-  assert.match(peaks.render(state(p), "zh"), /第 5 位投票者把事务排得比两边都低/);
+  assert.match(peaks.render(state(p), "zh"), /第 5 位投票者把事务排得比左侧某个选项和右侧某个选项都低/);
   const seen = new Set<string>();
   for (let i = 0; i < 3; i++) {
     const f = facts(p);
