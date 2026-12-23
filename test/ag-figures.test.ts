@@ -28,10 +28,10 @@ test("ag-garbage: each structure control changes the organization run", () => {
   const f = garbage as unknown as Fig;
   const p = defaults(f);
   // Default: moderate load, unsegmented access, specialized decisions, equal energy (1021).
-  assert.match(f.describe(state(p), "zh"), /决策专门化.*做出 36 个决定：解决 0 个，忽略 0 个，逃离 36 个；平均每次运行有 20 个问题没有解决。相等的比较：没有。$/);
-  assert.match(f.describe(state(f.snapshots!.light(p)), "zh"), /做出 36 个决定：解决 0 个，忽略 16 个，逃离 20 个.*相等的比较：没有/);
-  assert.match(f.describe(state(f.snapshots!.specialized(p)), "zh"), /访问专门化.*做出 28 个决定：解决 15 个，忽略 13 个，逃离 0 个.*相等的比较：没有/);
-  assert.match(f.describe(state(f.snapshots!["unsegmented-decisions"](p)), "zh"), /决策不分段.*相等的比较：四次运行共 420 次/);
+  assert.match(f.describe(state(p), "zh"), /决策专门化.*做出 36 个决定：解决 0 个，忽略 0 个，逃离 36 个；平均每次运行有 20 个问题没有解决。相等比较：没有。$/);
+  assert.match(f.describe(state(f.snapshots!.light(p)), "zh"), /做出 36 个决定：解决 0 个，忽略 16 个，逃离 20 个.*相等比较：没有/);
+  assert.match(f.describe(state(f.snapshots!.specialized(p)), "zh"), /访问专门化.*做出 28 个决定：解决 15 个，忽略 13 个，逃离 0 个.*相等比较：没有/);
+  assert.match(f.describe(state(f.snapshots!["unsegmented-decisions"](p)), "zh"), /决策不分段.*相等比较：四次运行共 420 次/);
   // The article's values appear for an organization of its Table 5 (1221), not for the default.
   assert.match(f.render(state(f.snapshots!.specialized(p)), "zh"), />原文</);
   assert.doesNotMatch(f.render(state(p), "zh"), />原文</);
