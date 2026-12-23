@@ -26,8 +26,8 @@
 {"section": "sec-pt-debate", "claim": "辩论 81.8%（±2.3）", "key": "du2024improving", "locator": "表 1", "level": "full", "anchor": "Multiagent (Debate) 81.8 ± 2.3 85.0 ± 3.5"}
 {"section": "sec-pt-debate", "claim": "多数 75.0%（±3.9）", "key": "du2024improving", "locator": "表 1", "level": "full", "anchor": "Multiagent (Majority) 75.0 ± 3.9 81.0 ± 3.9"}
 {"section": "sec-pt-debate", "claim": "GSM8K 上依次是 77.0%（±4.2）、81.0%（±3.9）、85.0%（±3.5）", "key": "du2024improving", "locator": "表 1", "level": "full", "anchor": "Single Agent 67.0 ± 4.7 77.0 ± 4.2"}
-{"section": "sec-pt-debate", "claim": "MMLU 上是 63.9%（±4.8）、67.0%（±4.7）、71.1%（±4.6）", "key": "du2024improving", "locator": "表 2", "level": "full", "anchor": "Multiagent (Debate) 73.8 ± 2.3 71.1 ± 4.6"}
-{"section": "sec-pt-debate", "claim": "MMLU 上是 63.9%（±4.8）、67.0%（±4.7）、71.1%（±4.6）", "key": "du2024improving", "locator": "表 2", "level": "full", "anchor": "Single Agent 66.0 ± 2.2 63.9 ± 4.8"}
+{"section": "sec-pt-debate", "claim": "MMLU 是一套多学科的选择题，在它上面是 63.9%（±4.8）、67.0%（±4.7）、71.1%（±4.6）", "key": "du2024improving", "locator": "表 2", "level": "full", "anchor": "Multiagent (Debate) 73.8 ± 2.3 71.1 ± 4.6"}
+{"section": "sec-pt-debate", "claim": "MMLU 是一套多学科的选择题，在它上面是 63.9%（±4.8）、67.0%（±4.7）、71.1%（±4.6）", "key": "du2024improving", "locator": "表 2", "level": "full", "anchor": "Single Agent 66.0 ± 2.2 63.9 ± 4.8"}
 {"section": "sec-pt-debate", "claim": "所有实例起初都答错，辩论后却得到正确答案的情形", "key": "du2024improving", "locator": "第 3 节", "level": "full", "anchor": "Interestingly, we find cases in which all models initially give"}
 {"section": "sec-pt-debate", "claim": "辩论总使各实例收敛到同一个说法，而这个说法不一定正确", "key": "du2024improving", "locator": "图 8", "level": "full", "anchor": "causes agents to change opinion and converge to one fact (which"}
 {"section": "sec-pt-debate", "claim": "交流后很快改到一个更准确的共同答案", "key": "du2024improving", "locator": "第 3 节", "level": "full", "anchor": "opinion to a consensus answer which was more accurate"}
@@ -44,7 +44,7 @@
 {"section": "sec-pt-debate", "claim": "说真话的一方只在 74.4% 和 59.7% 的图上获胜", "key": "irving2018ai", "locator": "表 2", "level": "full", "anchor": "mean 59.7% 85.2%"}
 {"section": "sec-pt-debate", "claim": "作者说先声明是关键", "key": "irving2018ai", "locator": "第 3.1 节", "level": "full", "anchor": "For both 4 and 6 pixels precommit is crucial"}
 {"section": "sec-pt-debate", "claim": "说谎比反驳谎言难", "key": "irving2018ai", "locator": "第 2 节", "level": "full", "anchor": "In the debate game, it is harder to lie than to refute a lie."}
-{"section": "sec-pt-debate", "claim": "作者说它是否成立是经验问题", "key": "irving2018ai", "locator": "第 2 节", "level": "full", "anchor": "Whether this claim is true for any particular setting is empirical"}
+{"section": "sec-pt-debate", "claim": "作者说它是否成立要靠证据回答", "key": "irving2018ai", "locator": "第 2 节", "level": "full", "anchor": "Whether this claim is true for any particular setting is empirical"}
 {"section": "sec-pt-debate", "claim": "Huang 等人用同一个模型、同样的提示重做了 Du 等人的实验", "key": "huang2024large", "locator": "第 4 节", "level": "full", "anchor": "same prompt as Du et al. (2023) and replicate their experiment with the gpt-3.5-turbo-0301"}
 {"section": "sec-pt-debate", "claim": "测的是完整的 GSM8K 测试集", "key": "huang2024large", "locator": "第 4 节", "level": "full", "anchor": "we test on the complete test set of GSM8K"}
 {"section": "sec-pt-debate", "claim": "取 6 个采样的多数是 85.3%", "key": "huang2024large", "locator": "表 7", "level": "full", "anchor": "Self-Consistency 6 85.3"}
@@ -91,8 +91,8 @@
 {"section": "sec-pt-correlated", "claim": "Helm 上 97.5% 的配对", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "of pairs on HuggingFace; 97.5% on Helm) of models have"}
 {"section": "sec-pt-correlated", "claim": "对配对取平均，Helm 是 0.6，HuggingFace 是 0.423", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "mean agreement rate across pairs is 0.423 on HuggingFace"}
 {"section": "sec-pt-correlated", "claim": "对配对取平均，Helm 是 0.6，HuggingFace 是 0.423", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "and 0.6 on Helm, about double or higher than the baselines."}
-{"section": "sec-pt-correlated", "claim": "两者都错的题约占全部的 22%，其中 0.9987 选了同一个选项", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "agree on 0.9987 fraction of the questions on which both are"}
-{"section": "sec-pt-correlated", "claim": "两者都错的题约占全部的 22%，其中 0.9987 选了同一个选项", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "incorrect (about 22% of all questions), and a higher overall"}
+{"section": "sec-pt-correlated", "claim": "有约 22% 的题两者都错，其中 0.9987 选了同一个选项", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "agree on 0.9987 fraction of the questions on which both are"}
+{"section": "sec-pt-correlated", "claim": "有约 22% 的题两者都错，其中 0.9987 选了同一个选项", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "incorrect (about 22% of all questions), and a higher overall"}
 {"section": "sec-pt-correlated", "claim": "作者说据他们所知两者没有公开的直接关系", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "to our knowledge, there is no publicly stated"}
 {"section": "sec-pt-correlated", "claim": "作者说据他们所知两者没有公开的直接关系", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "direct relationship between the models"}
 {"section": "sec-pt-correlated", "claim": "HuggingFace 上，同一公司、同一基础架构、参数规模相近，都与更高的比例相关", "key": "kim2025correlated", "locator": "第 3.2 节", "level": "full", "anchor": "having similar sizes are all associated with higher agreement"}
@@ -150,7 +150,7 @@
 {"section": "sec-pt-failures", "claim": "六位专家用扎根理论", "key": "cemri2025why", "locator": "第 1 节", "level": "full", "anchor": "frameworks and involves six expert human annotators"}
 {"section": "sec-pt-failures", "claim": "三位标注者独立地反复标注了 15 条记录", "key": "cemri2025why", "locator": "第 1 节", "level": "full", "anchor": "three annotators independently and iteratively labeled a total of 15 traces"}
 {"section": "sec-pt-failures", "claim": "再用 o1 模型按这套分类标注", "key": "cemri2025why", "locator": "第 3 节", "level": "full", "anchor": "an LLM (OpenAI’s o1 model) with an execution trace"}
-{"section": "sec-pt-failures", "claim": "用 Cohen 的 kappa 系数衡量）达到 0.88", "key": "cemri2025why", "locator": "第 1 节", "level": "full", "anchor": "until achieving high inter-annotator agreement (κ = 0.88)"}
+{"section": "sec-pt-failures", "claim": "用 Cohen 的 kappa 系数衡量，完全一致是 1）达到 0.88", "key": "cemri2025why", "locator": "第 1 节", "level": "full", "anchor": "until achieving high inter-annotator agreement (κ = 0.88)"}
 {"section": "sec-pt-failures", "claim": "它与人的标注的 kappa 系数是 0.77，不给例子时是 0.58", "key": "cemri2025why", "locator": "表 2", "level": "full", "anchor": "o1 (few shot) 0.94 0.77 0.833 0.80 0.77"}
 {"section": "sec-pt-failures", "claim": "它与人的标注的 kappa 系数是 0.77，不给例子时是 0.58", "key": "cemri2025why", "locator": "表 2", "level": "full", "anchor": "o1 0.89 0.62 0.68 0.64 0.58"}
 {"section": "sec-pt-failures", "claim": "它与人的标注的 kappa 系数是 0.77，不给例子时是 0.58", "key": "cemri2025why", "locator": "第 3 节", "level": "full", "anchor": "Cohen’s Kappa of 0.77; Table 2)"}
@@ -236,6 +236,9 @@
 {"section": "sec-pt-byzantine", "claim": "从初始回答到最后一轮", "key": "lee2026robust", "locator": "第 5.1 节", "level": "full", "anchor": "(t = 0) and after T consensus rounds"}
 {"section": "sec-pt-byzantine", "claim": "在此前的一种方法下降低 8.7 至 17.5 个百分点", "key": "lee2026robust", "locator": "第 5.1 节", "level": "full", "anchor": "BFTI = FAA − IAA measures the gain or"}
 {"section": "sec-pt-byzantine", "claim": "在他们的方法下提高 0.4 至 3.0 个百分点", "key": "lee2026robust", "locator": "第 5.3 节", "level": "full", "anchor": "achieves non-negative BFTI (+0.4% to +3.0%)"}
+{"section": "sec-pt-byzantine", "claim": "此前的方法降低 32.4 至 54.7 个百分点", "key": "lee2026robust", "locator": "第 5.3 节", "level": "full", "anchor": "CP-WBFT        Complete        69.0%    14.3%    −54.7%"}
+{"section": "sec-pt-byzantine", "claim": "他们的方法没有提高，变化在 0 至 −2.8 之间", "key": "lee2026robust", "locator": "第 5.3 节", "level": "full", "anchor": "Erdős-Rényi    69.0%    66.2%     −2.8%"}
+{"section": "sec-pt-byzantine", "claim": "另在 30 道常识题上换用 gpt-5 和 gpt-4o", "key": "lee2026robust", "locator": "第 5.3 节", "level": "full", "anchor": "30 sampled instances from Common"}
 {"section": "sec-pt-byzantine", "claim": "网络只有 7 个或 9 个智能体，只试了一种对抗行为", "key": "lee2026robust", "locator": "“Limitations”一节", "level": "full", "anchor": "of n ∈ {7, 9}, a single adversarial behavior (cached"}
 {"section": "sec-pt-byzantine", "claim": "稳健与否还取决于智能体给回答打分的能力", "key": "lee2026robust", "locator": "“Limitations”一节", "level": "full", "anchor": "bustness relies on the agents’ base capabilities, as"}
 {"section": "sec-pt-self-consistency", "claim": "他们用了四个模型", "key": "wang2023selfconsistency", "locator": "第 3.1 节", "level": "full", "anchor": "four language models with varying scales: the public UL2-20B (Tay et al., 2022) and GPT-3-175B"}
