@@ -29,7 +29,7 @@ const labels = {
     resolution: "解决", oversight: "忽略", flight: "逃离", rS: "解", oS: "忽", fS: "逃",
     share: "以解决做出的比例", kt: "问题活跃度", ku: "问题潜伏", kx: "决策者活跃度", ky: "决策难度", kw: "未解决的问题",
     perRun: "统计", thisRun: "这次", book: "四次平均", article: "原文",
-    ties: "相等的比较：四次运行共 {n} 次", tiesNone: "相等的比较：没有",
+    ties: "相等比较：四次运行共 {n} 次", tiesNone: "相等比较：没有",
     keyCount: "格中数字：该机会上的问题数", keyMaker: "圆点：决策者在此工作",
     axesWide: "每行一个机会，每列一期", axesNarrow: "每列一个机会，每行一期",
     describe: "负荷{load}，{access}，{decision}，{energy}。四种进入顺序合计做出 {n} 个决定：解决 {r} 个，忽略 {o} 个，逃离 {f} 个；平均每次运行有 {kw} 个问题没有解决。{ties}。",
@@ -56,8 +56,8 @@ const lv = (zh: string[], en: string[]) => [0, 1, 2].map((v) => ({ value: v, lab
 
 const params = {
   load: { kind: "choice", label: { en: "Load", zh: "负荷" }, default: 1, control: "buttons", options: lv(LOAD.zh, LOAD.en) },
-  access: { kind: "choice", label: { en: "Access structure", zh: "访问结构" }, default: 0, control: "buttons", options: lv(["不分段", "层级", "专门"], ["unsegmented", "hierarchical", "specialized"]) },
-  decision: { kind: "choice", label: { en: "Decision structure", zh: "决策结构" }, default: 2, control: "buttons", options: lv(["不分段", "层级", "专门"], ["unsegmented", "hierarchical", "specialized"]) },
+  access: { kind: "choice", label: { en: "Access structure", zh: "访问结构" }, default: 0, control: "buttons", options: lv(["不分段", "分层级", "专门化"], ["unsegmented", "hierarchical", "specialized"]) },
+  decision: { kind: "choice", label: { en: "Decision structure", zh: "决策结构" }, default: 2, control: "buttons", options: lv(["不分段", "分层级", "专门化"], ["unsegmented", "hierarchical", "specialized"]) },
   energy: { kind: "choice", label: { en: "Energy distribution", zh: "精力分布" }, default: 1, control: "select", options: lv(ENERGY.zh, ENERGY.en) },
   entry: {
     kind: "choice", label: { en: "Entry orders shown", zh: "图中运行的进入顺序" }, default: "aa", control: "select",
